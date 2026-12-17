@@ -106,7 +106,7 @@ jobs:
         env:
           NEW_VERSION: ${{ steps.bump.outputs.new-version }}
         run: |
-          VSIX="markdown-preview-enhanced-${NEW_VERSION}.vsix"
+          VSIX="markdown-preview-rtl-${NEW_VERSION}.vsix"
           # --no-dependencies: vsce's built-in dependency check runs
           # `npm list`, which fails on pnpm's symlinked node_modules layout
           # (same reason test.yml passes it). The extension is fully
