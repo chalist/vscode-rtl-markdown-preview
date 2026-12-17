@@ -10,6 +10,7 @@ import {
   setBlockTranslation,
 } from './ai-translation-cache';
 import { getMPEConfig } from './config';
+import { PreviewDirection, previewFontFamilyCss } from './preview-appearance';
 import {
   PreviewSourceState,
   resolveActivePreviewSource,
@@ -119,6 +120,7 @@ const WEBVIEW_MESSAGE_COMMANDS: Set<string> = new Set([
   'selectSourceRange',
   'setCodeBlockTheme',
   'setImageUploader',
+  'setPreviewDirection',
   'setPreviewTheme',
   'setRevealjsTheme',
   'setZoomLevel',
@@ -317,6 +319,12 @@ export class PreviewProvider {
    * cancel a translation when the source changes or the user requests a new one.
    */
   private readonly abortControllers: Map<string, AbortController> = new Map();
+
+  /**
+   * RTL / LTR chosen from the preview toolbar, per note, for this session.
+   * A refresh rebuilds the webview HTML; the choice is written back into it.
+   */
+  private readonly previewDirections = new Map<string, PreviewDirection>();
 
   /**
    * Per-sourceUri promise chain that serializes streaming preview refreshes
@@ -835,6 +843,41 @@ export class PreviewProvider {
     return localResourceRoots;
   }
 
+  public setPreviewDirection(
+    sourceUri: vscode.Uri,
+    direction: PreviewDirection,
+  ): void {
+    this.previewDirections.set(sourceUri.toString(), direction);
+  }
+
+  /**
+   * Font-family from the setting, and the RTL toggle (stylesheet, script,
+   * and the direction remembered for this note).
+   */
+  private previewAppearanceHead(
+    surface: PreviewSurface,
+    sourceUri: vscode.Uri,
+  ): string {
+    const rtlCssUri = surface.webview.asWebviewUri(
+      vscode.Uri.joinPath(
+        this.context.extensionUri,
+        'media',
+        'preview-rtl.css',
+      ),
+    );
+    const rtlJsUri = surface.webview.asWebviewUri(
+      vscode.Uri.joinPath(this.context.extensionUri, 'media', 'preview-rtl.js'),
+    );
+    const direction = this.previewDirections.get(sourceUri.toString()) ?? '';
+    const fontCss = previewFontFamilyCss(
+      getMPEConfig<string>('previewFontFamily') ?? '',
+    );
+    const fontStyle = fontCss
+      ? `<style id="mpe-preview-font">${fontCss}</style>`
+      : '';
+    return `${fontStyle}<link rel="stylesheet" href="${rtlCssUri}"><meta id="mpe-preview-direction" data-dir="${direction}"><script src="${rtlJsUri}"></script>`;
+  }
+
   private async renderSurfaceHtml({
     surface,
     sourceUri,
@@ -903,6 +946,7 @@ export class PreviewProvider {
         );
         head += `<link rel="stylesheet" href="${lightboxCssUri}"><script defer src="${lightboxJsUri}"></script>`;
       }
+      head += this.previewAppearanceHead(surface, sourceUri);
 
       const html = await engine.generateHTMLTemplateForPreview({
         inputString,

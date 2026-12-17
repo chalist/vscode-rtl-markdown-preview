@@ -14,6 +14,7 @@ import {
   resolveAutoPreviewRouting,
 } from './auto-preview-filter';
 import { PreviewColorScheme, getMPEConfig, updateMPEConfig } from './config';
+import { parsePreviewDirection } from './preview-appearance';
 import {
   formatPreviewSourcePath,
   isMpePreviewTabInput,
@@ -642,6 +643,16 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
     const sourceUri = vscode.Uri.parse(uri);
     const previewProvider = await getPreviewContentProvider(sourceUri);
     previewProvider.refreshPreview(sourceUri);
+  }
+
+  async function setPreviewDirection(uri: string, direction: unknown) {
+    const parsed = parsePreviewDirection(direction);
+    if (!parsed || typeof uri !== 'string') {
+      return;
+    }
+    const sourceUri = vscode.Uri.parse(uri);
+    const previewProvider = await getPreviewContentProvider(sourceUri);
+    previewProvider.setPreviewDirection(sourceUri, parsed);
   }
 
   async function openInBrowser(uri: string) {
@@ -2116,6 +2127,13 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand(
       '_crossnote.refreshPreview',
       refreshPreview,
+    ),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand(
+      '_crossnote.setPreviewDirection',
+      setPreviewDirection,
     ),
   );
 
