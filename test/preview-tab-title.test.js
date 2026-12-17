@@ -15,7 +15,7 @@ const {
 } = require('./vscode-stub');
 
 /**
- * Preview tab titles follow `markdown-preview-enhanced.showPreviewTabTitlePrefix`
+ * Preview tab titles follow `markdownPreviewRTL.showPreviewTabTitlePrefix`
  * (vscode-mpe#2503): `Preview <file>` / `Preview [Locked] <file>` by default,
  * and `<file>` / `[Locked] <file>` when turned off — across regular preview
  * panels, custom editors, lock toggles, refreshes, and live config changes.
@@ -121,13 +121,13 @@ suite('preview tab title prefix setting (#2503)', function () {
   test('regular preview and lock toggle include the prefix by default', async function () {
     const uri = bundle.vscode.Uri.file('/ws/notes.md');
     openEditor(uri);
-    await runCommand('markdown-preview-enhanced.openPreviewToTheSide', uri);
+    await runCommand('markdownPreviewRTL.openPreviewToTheSide', uri);
     assert.strictEqual(lastPanelTitle(), 'Preview notes.md');
 
-    await runCommand('markdown-preview-enhanced.togglePreviewLock', uri);
+    await runCommand('markdownPreviewRTL.togglePreviewLock', uri);
     assert.strictEqual(lastPanelTitle(), 'Preview [Locked] notes.md');
 
-    await runCommand('markdown-preview-enhanced.togglePreviewLock', uri);
+    await runCommand('markdownPreviewRTL.togglePreviewLock', uri);
     assert.strictEqual(lastPanelTitle(), 'Preview notes.md');
   });
 
@@ -140,13 +140,13 @@ suite('preview tab title prefix setting (#2503)', function () {
     const uri = bundle.vscode.Uri.file('/ws/notes.md');
     openEditor(uri);
 
-    await runCommand('markdown-preview-enhanced.openPreviewToTheSide', uri);
+    await runCommand('markdownPreviewRTL.openPreviewToTheSide', uri);
     assert.strictEqual(lastPanelTitle(), 'notes.md');
 
-    await runCommand('markdown-preview-enhanced.togglePreviewLock', uri);
+    await runCommand('markdownPreviewRTL.togglePreviewLock', uri);
     assert.strictEqual(lastPanelTitle(), '[Locked] notes.md');
 
-    await runCommand('markdown-preview-enhanced.togglePreviewLock', uri);
+    await runCommand('markdownPreviewRTL.togglePreviewLock', uri);
     assert.strictEqual(lastPanelTitle(), 'notes.md');
   });
 
@@ -157,10 +157,7 @@ suite('preview tab title prefix setting (#2503)', function () {
       showPreviewTabTitlePrefix: false,
     });
     const uri = bundle.vscode.Uri.file('/ws/locked.md');
-    await runCommand(
-      'markdown-preview-enhanced.openLockedPreviewToTheSide',
-      uri,
-    );
+    await runCommand('markdownPreviewRTL.openLockedPreviewToTheSide', uri);
     assert.strictEqual(lastPanelTitle(), '[Locked] locked.md');
 
     const provider = await bundle.PreviewProvider.getPreviewContentProvider(
@@ -206,10 +203,7 @@ suite('preview tab title prefix setting (#2503)', function () {
 
   test('toggling showPreviewTabTitlePrefix updates open preview titles live', async function () {
     const uri = bundle.vscode.Uri.file('/ws/live.md');
-    await runCommand(
-      'markdown-preview-enhanced.openLockedPreviewToTheSide',
-      uri,
-    );
+    await runCommand('markdownPreviewRTL.openLockedPreviewToTheSide', uri);
     assert.strictEqual(lastPanelTitle(), 'Preview [Locked] live.md');
 
     const provider = await bundle.PreviewProvider.getPreviewContentProvider(
@@ -233,8 +227,7 @@ suite('preview tab title prefix setting (#2503)', function () {
     });
     for (const handler of recorder.configurationChangeHandlers) {
       handler({
-        affectsConfiguration: (section) =>
-          section === 'markdown-preview-enhanced',
+        affectsConfiguration: (section) => section === 'markdownPreviewRTL',
       });
     }
     // Let the async config update + refreshAllPreviews finish.

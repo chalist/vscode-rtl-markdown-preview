@@ -9,7 +9,7 @@ import {
 
 /** Context key driving the Start/Stop commands' enablement. */
 export const CROSSNOTE_SERVER_RUNNING_KEY =
-  'markdown-preview-enhanced.crossnoteServerRunning';
+  'markdownPreviewRTL.crossnoteServerRunning';
 
 const STARTUP_TIMEOUT_MS = 30000;
 
@@ -89,7 +89,7 @@ export async function startCrossnoteServer(
   }
 
   const port = vscode.workspace
-    .getConfiguration('markdown-preview-enhanced')
+    .getConfiguration('markdownPreviewRTL')
     .get<number>('crossnoteServePort', 3000);
   const buildDirectory = path.join(context.extensionPath, 'crossnote');
 

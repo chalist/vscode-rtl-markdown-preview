@@ -3,7 +3,7 @@
  * preview only when their scheme is approved for the notebook, and a click on
  * one hands the URI to the system.
  *
- * The schemes come from the `markdown-preview-enhanced.additionalLinkSchemes`
+ * The schemes come from the `markdownPreviewRTL.additionalLinkSchemes`
  * setting, which has `application` scope: VS Code reads it from the user's
  * settings alone, because a link hands a URI to another application and a
  * workspace must not be able to grant a scheme.

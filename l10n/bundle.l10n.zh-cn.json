@@ -28,7 +28,7 @@
   "MPE: failed to look up tag #{tag}: {message}": "MPE：查找标签 #{tag} 失败：{message}",
   "No notes mention #{tag}.": "没有笔记提及 #{tag}。",
   "Open a markdown file first.": "请先打开一个 Markdown 文件。",
-  "AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "尚未配置 AI 翻译：请设置 markdown-preview-enhanced.aiTranslationProvider 和 aiTranslationModel，并通过 \"MPE: Set AI Translation API Key\" 命令保存 API 密钥。",
+  "AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "尚未配置 AI 翻译：请设置 markdownPreviewRTL.aiTranslationProvider 和 aiTranslationModel，并通过 \"MPE: Set AI Translation API Key\" 命令保存 API 密钥。",
   "Translation failed: {detail}": "翻译失败：{detail}",
   "Not supported in MPE web extension.": "MPE Web 扩展不支持此功能。",
   "File {name} was created at path: {path}": "文件 {name} 已创建于：{path}",
@@ -66,6 +66,6 @@
   "Side Panel preview is unlocked and will follow the active editor.": "侧面板预览已解锁，将跟随活动编辑器。",
   "No Markdown preview open": "未打开 Markdown 预览",
   "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "打开一个 Markdown 文档或运行“在侧面板中打开预览”即可在此查看。",
-  "Markdown Preview + RTL: the setting \"markdown-preview-enhanced.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL：设置“markdown-preview-enhanced.additionalLinkSchemes”被拒绝（{list}），因此没有批准任何额外的链接方案。它只接受不带冒号的方案名，例如 \"zotero\"；\"javascript\"、\"file\" 等保留方案无法被批准。",
+  "Markdown Preview + RTL: the setting \"markdownPreviewRTL.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL：设置“markdownPreviewRTL.additionalLinkSchemes”被拒绝（{list}），因此没有批准任何额外的链接方案。它只接受不带冒号的方案名，例如 \"zotero\"；\"javascript\"、\"file\" 等保留方案无法被批准。",
   "Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme \"{scheme}\"?": "Markdown Preview + RTL：没有应用程序打开链接 {href}。是否有应用程序注册了方案“{scheme}”？"
 }

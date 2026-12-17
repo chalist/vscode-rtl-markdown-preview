@@ -28,7 +28,7 @@
   "MPE: failed to look up tag #{tag}: {message}": "MPE: #{tag} teqini axtarmaq alınmadı: {message}",
   "No notes mention #{tag}.": "Heç bir qeyd #{tag} teqini ehtiva etmir.",
   "Open a markdown file first.": "Əvvəlcə bir Markdown faylı açın.",
-  "AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI tərcümə konfiqurasiya edilməyib: markdown-preview-enhanced.aiTranslationProvider və aiTranslationModel təyin edin və \"MPE: Set AI Translation API Key\" əmri ilə API açarını saxlayın.",
+  "AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI tərcümə konfiqurasiya edilməyib: markdownPreviewRTL.aiTranslationProvider və aiTranslationModel təyin edin və \"MPE: Set AI Translation API Key\" əmri ilə API açarını saxlayın.",
   "Translation failed: {detail}": "Tərcümə alınmadı: {detail}",
   "Not supported in MPE web extension.": "MPE veb genişləndirməsində dəstəklənmir.",
   "File {name} was created at path: {path}": "{name} faylı bu yolda yaradıldı: {path}",
@@ -66,6 +66,6 @@
   "Side Panel preview is unlocked and will follow the active editor.": "Yan panel önbaxışının kilidi açılıb və aktiv redaktoru izləyəcək.",
   "No Markdown preview open": "Açıq Markdown önbaxışı yoxdur",
   "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Burada görmək üçün bir Markdown sənədi açın və ya \"Önbaxışı yan paneldə aç\" əmrini icra edin.",
-  "Markdown Preview + RTL: the setting \"markdown-preview-enhanced.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: \"markdown-preview-enhanced.additionalLinkSchemes\" parametri rədd edildi ({list}), ona görə əlavə keçid sxemi təsdiqlənmir. İki nöqtəli işarə olmayan sxema adlarını qəbul edir, məsələn \"zotero\"; \"javascript\", \"file\" və digər ehtiyat sxemaları təsdiqlənə bilməz.",
+  "Markdown Preview + RTL: the setting \"markdownPreviewRTL.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: \"markdownPreviewRTL.additionalLinkSchemes\" parametri rədd edildi ({list}), ona görə əlavə keçid sxemi təsdiqlənmir. İki nöqtəli işarə olmayan sxema adlarını qəbul edir, məsələn \"zotero\"; \"javascript\", \"file\" və digər ehtiyat sxemaları təsdiqlənə bilməz.",
   "Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme \"{scheme}\"?": "Markdown Preview + RTL: {href} keçidini açan tətbiq yoxdur. \"{scheme}\" sxemi üçün qeydiyyatdan keçmiş tətbiq varmı?"
 }

@@ -28,7 +28,7 @@
   "MPE: failed to look up tag #{tag}: {message}": "MPE: falha ao procurar a tag #{tag}: {message}",
   "No notes mention #{tag}.": "Nenhuma nota menciona #{tag}.",
   "Open a markdown file first.": "Abra primeiro um arquivo Markdown.",
-  "AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "A tradução por IA não está configurada: defina markdown-preview-enhanced.aiTranslationProvider e aiTranslationModel e armazene uma chave de API com o comando \"MPE: Set AI Translation API Key\".",
+  "AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "A tradução por IA não está configurada: defina markdownPreviewRTL.aiTranslationProvider e aiTranslationModel e armazene uma chave de API com o comando \"MPE: Set AI Translation API Key\".",
   "Translation failed: {detail}": "Falha na tradução: {detail}",
   "Not supported in MPE web extension.": "Não é compatível com a extensão web do MPE.",
   "File {name} was created at path: {path}": "O arquivo {name} foi criado no caminho: {path}",
@@ -66,6 +66,6 @@
   "Side Panel preview is unlocked and will follow the active editor.": "A pré-visualização do painel lateral está desbloqueada e seguirá o editor ativo.",
   "No Markdown preview open": "Nenhuma pré-visualização Markdown aberta",
   "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Abra um documento Markdown ou execute \"Abrir pré-visualização no painel lateral\" para visualizá-lo aqui.",
-  "Markdown Preview + RTL: the setting \"markdown-preview-enhanced.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: a configuração \"markdown-preview-enhanced.additionalLinkSchemes\" foi recusada ({list}), portanto nenhum esquema de link adicional é aprovado. Ela aceita nomes de esquema sem os dois-pontos, como \"zotero\"; \"javascript\", \"file\" e os outros esquemas reservados não podem ser aprovados.",
+  "Markdown Preview + RTL: the setting \"markdownPreviewRTL.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: a configuração \"markdownPreviewRTL.additionalLinkSchemes\" foi recusada ({list}), portanto nenhum esquema de link adicional é aprovado. Ela aceita nomes de esquema sem os dois-pontos, como \"zotero\"; \"javascript\", \"file\" e os outros esquemas reservados não podem ser aprovados.",
   "Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme \"{scheme}\"?": "Markdown Preview + RTL: nenhum aplicativo abriu o link {href}. Há um aplicativo registrado para o esquema \"{scheme}\"?"
 }

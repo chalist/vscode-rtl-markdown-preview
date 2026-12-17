@@ -30,18 +30,14 @@ let openedWith;
 
 /** Each command, and the panel it opens: its column, and whether it is focused. */
 const COMMANDS = [
+  ['markdownPreviewRTL.openPreview', 'open', { column: 'One', focused: true }],
   [
-    'markdown-preview-enhanced.openPreview',
-    'open',
-    { column: 'One', focused: true },
-  ],
-  [
-    'markdown-preview-enhanced.openPreviewToTheSide',
+    'markdownPreviewRTL.openPreviewToTheSide',
     'to the side',
     { column: 'Beside', focused: false },
   ],
   [
-    'markdown-preview-enhanced.openLockedPreviewToTheSide',
+    'markdownPreviewRTL.openLockedPreviewToTheSide',
     'locked to the side',
     { column: 'Beside', focused: false },
   ],
@@ -190,7 +186,7 @@ suite('the preview commands given a file', function () {
   test('a link with a fragment to the open file previews what the editor shows', async function () {
     openEditor('/ws/a.md', '# a.md unsaved\n');
     const link = bundle.vscode.Uri.parse('file:///ws/a.md#heading');
-    await runCommand('markdown-preview-enhanced.openPreviewToTheSide', link);
+    await runCommand('markdownPreviewRTL.openPreviewToTheSide', link);
 
     assert.strictEqual(thePage().config.sourceUri, link.toString());
     assert.strictEqual(thePage().text, '# a.md unsaved\n');
@@ -202,7 +198,7 @@ suite('the preview commands given a file', function () {
       automaticallyShowPreviewOfMarkdownBeingEdited: true,
     });
     const b = bundle.vscode.Uri.file('/ws/b.md');
-    await runCommand('markdown-preview-enhanced.openLockedPreviewToTheSide', b);
+    await runCommand('markdownPreviewRTL.openLockedPreviewToTheSide', b);
     assert.strictEqual(panelTitle(), 'Preview [Locked] b.md');
 
     // Another file becomes the one the editor shows: the preview stays.

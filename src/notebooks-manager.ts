@@ -212,7 +212,7 @@ class NotebooksManager {
     this.refusedLinkSchemesWarned.add(list);
     void vscode.window.showWarningMessage(
       vscode.l10n.t(
-        'Markdown Preview + RTL: the setting "markdown-preview-enhanced.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.',
+        'Markdown Preview + RTL: the setting "markdownPreviewRTL.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.',
         { list },
       ),
     );

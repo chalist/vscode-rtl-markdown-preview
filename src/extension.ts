@@ -91,35 +91,35 @@ export async function activate(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.customizeCss',
+      'markdownPreviewRTL.customizeCss',
       customizeCSS,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openConfigScript',
+      'markdownPreviewRTL.openConfigScript',
       openConfigScript,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.extendParser',
+      'markdownPreviewRTL.extendParser',
       extendParser,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.customizePreviewHtmlHead',
+      'markdownPreviewRTL.customizePreviewHtmlHead',
       customizePreviewHtmlHead,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.showUploadedImages',
+      'markdownPreviewRTL.showUploadedImages',
       showUploadedImages,
     ),
   );
@@ -138,15 +138,15 @@ export async function activate(context: vscode.ExtensionContext) {
   // commands are hidden there via their `enablement` in package.json.
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.startCrossnoteServer',
+      'markdownPreviewRTL.startCrossnoteServer',
       () => startCrossnoteServer(context),
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.stopCrossnoteServer',
+      'markdownPreviewRTL.stopCrossnoteServer',
       () => stopCrossnoteServer(),
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.buildStandaloneWiki',
+      'markdownPreviewRTL.buildStandaloneWiki',
       () => buildAndSaveWiki(context),
     ),
     { dispose: disposeCrossnoteServer },

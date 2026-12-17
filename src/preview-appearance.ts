@@ -48,7 +48,9 @@ export function previewFontFamilyCss(
     return '';
   }
   return `.crossnote.markdown-preview,
-.crossnote.markdown-preview :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, dd, dt, summary) {
+.crossnote.markdown-preview :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, dd, dt, summary),
+.preview-container.show-sidebar-toc .md-sidebar-toc,
+.preview-container.show-sidebar-toc .md-sidebar-toc * {
   font-family: ${safe};
 }
 .crossnote.markdown-preview :is(pre, code, kbd, samp),

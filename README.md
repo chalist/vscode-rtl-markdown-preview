@@ -1,5 +1,11 @@
 <h1 align="center"> Markdown Preview + RTL </h1>
 
+> **This extension is a clone of [markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced) with right-to-left (RTL) support added.** It adds an `RTL` toggle to the preview toolbar (code blocks stay left-to-right, and the sidebar table of contents moves to the left) and the `markdownPreviewRTL.previewFontFamily` setting for a custom preview font such as `Vazirmatn, Tahoma, sans-serif`. Everything else is the work of the markdown-preview-enhanced project and its contributors.
+>
+> <div dir="rtl">این افزونه از افزونه‌ی <a href="https://github.com/shd101wyy/vscode-markdown-preview-enhanced">markdown-preview-enhanced</a> کلون شده و قابلیت راست‌به‌چپ (RTL) به آن اضافه شده است: دکمه‌ی RTL در نوار پیش‌نمایش و تنظیم فونت دلخواه برای پیش‌نمایش.</div>
+>
+> Maintained by Chalist ([mohammad.molana@gmail.com](mailto:mohammad.molana@gmail.com)) · [Repository](https://github.com/chalist/vscode-rtl-markdown-preview) · [Issues](https://github.com/chalist/vscode-rtl-markdown-preview/issues)
+
 ![intro](https://user-images.githubusercontent.com/1908863/28495106-30b3b15e-6f09-11e7-8eb6-ca4ca001ab15.png)
 
 <div align="center">
@@ -10,7 +16,7 @@
 
 <div align="center">
 
-[VS Code](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced) · [VS Code for the Web](https://vscode.dev)
+[VS Code](https://marketplace.visualstudio.com/items?itemName=Chalist.markdown-preview-rtl) · [VS Code for the Web](https://vscode.dev) · [Original extension (markdown-preview-enhanced)](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced)
 
 </div>
 

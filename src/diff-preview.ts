@@ -111,8 +111,8 @@ export function resolveActiveDiffPair(
 
   const { original: originalUri, modified: modifiedUri } = input;
   if (
-    originalUri.scheme === 'markdown-preview-enhanced' ||
-    modifiedUri.scheme === 'markdown-preview-enhanced'
+    originalUri.scheme === 'markdown-preview-rtl' ||
+    modifiedUri.scheme === 'markdown-preview-rtl'
   ) {
     return undefined;
   }

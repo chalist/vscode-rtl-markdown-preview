@@ -305,7 +305,7 @@ suite('diff-preview helpers & virtual URI handling', function () {
           activeTab: {
             input: new bundle.vscode.TabInputCustom(
               bundle.vscode.Uri.file('/ws/a.md'),
-              'markdown-preview-enhanced',
+              'markdownPreviewRTL',
             ),
           },
           tabs: [],
@@ -390,9 +390,7 @@ suite('diff-preview helpers & virtual URI handling', function () {
     });
 
     test('rejects diffs involving MPE own virtual scheme on either side', function () {
-      const ownUri = bundle.vscode.Uri.parse(
-        'markdown-preview-enhanced:///ws/a.md',
-      );
+      const ownUri = bundle.vscode.Uri.parse('markdown-preview-rtl:///ws/a.md');
       const fileUri = bundle.vscode.Uri.file('/ws/a.md');
 
       setTabGroups([makeDiffTabGroup(ownUri, fileUri)]);

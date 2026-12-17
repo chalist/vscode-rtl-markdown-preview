@@ -7,15 +7,14 @@ import {
 } from './preview-provider';
 import { getEditorActiveCursorLine, isMarkdownFile, isSameUri } from './utils';
 
-export const SIDE_PANEL_VIEW_ID = 'markdown-preview-enhanced.sidePanelView';
+export const SIDE_PANEL_VIEW_ID = 'markdownPreviewRTL.sidePanelView';
 export const SIDE_PANEL_LEGACY_VIEW_ID =
-  'markdown-preview-enhanced.sidePanelViewLegacy';
-export const SIDE_PANEL_LOCKED_CONTEXT =
-  'markdown-preview-enhanced.sidePanelLocked';
+  'markdownPreviewRTL.sidePanelViewLegacy';
+export const SIDE_PANEL_LOCKED_CONTEXT = 'markdownPreviewRTL.sidePanelLocked';
 export const SIDE_PANEL_HAS_SOURCE_CONTEXT =
-  'markdown-preview-enhanced.sidePanelHasSource';
+  'markdownPreviewRTL.sidePanelHasSource';
 export const DOES_NOT_SUPPORT_SECONDARY_SIDEBAR_CONTEXT =
-  'markdown-preview-enhanced.doesNotSupportSecondarySidebar';
+  'markdownPreviewRTL.doesNotSupportSecondarySidebar';
 
 interface PendingSidePanelOpenRequest {
   sourceUri: vscode.Uri;

@@ -13,8 +13,8 @@ const {
 } = require('./vscode-stub');
 
 const RELATIVE_PATH_COMMAND =
-  'markdown-preview-enhanced.copyCurrentSourceRelativePath';
-const FULL_PATH_COMMAND = 'markdown-preview-enhanced.copyCurrentSourcePath';
+  'markdownPreviewRTL.copyCurrentSourceRelativePath';
+const FULL_PATH_COMMAND = 'markdownPreviewRTL.copyCurrentSourcePath';
 
 let bundle;
 let tmpFile;

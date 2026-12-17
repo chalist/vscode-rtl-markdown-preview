@@ -1,5 +1,5 @@
 {
-  "name": "markdown-preview-enhanced",
+  "name": "markdown-preview-rtl",
   "displayName": "%displayName%",
   "version": "0.8.42",
   "description": "%description%",
@@ -7,20 +7,28 @@
     "Other"
   ],
   "keywords": [
-    "markdown"
+    "markdown",
+    "rtl",
+    "persian",
+    "arabic"
   ],
   "bugs": {
-    "url": "https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues"
+    "url": "https://github.com/chalist/vscode-rtl-markdown-preview/issues"
   },
-  "repository": "https://github.com/shd101wyy/vscode-markdown-preview-enhanced",
+  "repository": "https://github.com/chalist/vscode-rtl-markdown-preview",
+  "homepage": "https://github.com/chalist/vscode-rtl-markdown-preview#readme",
   "license": "NCSA",
+  "author": {
+    "name": "Chalist",
+    "email": "mohammad.molana@gmail.com"
+  },
   "contributors": [
     "shd101wyy",
     "kachkaev",
     "gabyx",
     "mavaddat"
   ],
-  "publisher": "shd101wyy",
+  "publisher": "Chalist",
   "packageManager": "pnpm@10.28.0",
   "main": "./out/native/extension.js",
   "browser": "./out/web/extension.js",
@@ -30,31 +38,31 @@
       "supported": "limited",
       "description": "%workspaceTrust.description%",
       "restrictedConfigurations": [
-        "markdown-preview-enhanced.enableScriptExecution",
-        "markdown-preview-enhanced.markdownParser",
-        "markdown-preview-enhanced.pandocArguments",
-        "markdown-preview-enhanced.pandocMarkdownFlavor",
-        "markdown-preview-enhanced.latexEngine",
-        "markdown-preview-enhanced.plantumlJarPath",
-        "markdown-preview-enhanced.plantumlServer",
-        "markdown-preview-enhanced.krokiServer",
-        "markdown-preview-enhanced.webSequenceDiagramsServer",
-        "markdown-preview-enhanced.webSequenceDiagramsApiKey",
-        "markdown-preview-enhanced.mathRenderingOnlineService",
-        "markdown-preview-enhanced.aiTranslationProvider",
-        "markdown-preview-enhanced.aiTranslationModel",
-        "markdown-preview-enhanced.puppeteerArgs",
-        "markdown-preview-enhanced.mathjaxScriptSrc",
-        "markdown-preview-enhanced.mathjaxV3ScriptSrc",
-        "markdown-preview-enhanced.jsdelivrCdnHost",
-        "markdown-preview-enhanced.imageUploader",
-        "markdown-preview-enhanced.imageFolderPath",
-        "markdown-preview-enhanced.qiniuAccessKey",
-        "markdown-preview-enhanced.qiniuSecretKey",
-        "markdown-preview-enhanced.qiniuBucket",
-        "markdown-preview-enhanced.qiniuDomain",
-        "markdown-preview-enhanced.configPath",
-        "markdown-preview-enhanced.protocolsWhiteList"
+        "markdownPreviewRTL.enableScriptExecution",
+        "markdownPreviewRTL.markdownParser",
+        "markdownPreviewRTL.pandocArguments",
+        "markdownPreviewRTL.pandocMarkdownFlavor",
+        "markdownPreviewRTL.latexEngine",
+        "markdownPreviewRTL.plantumlJarPath",
+        "markdownPreviewRTL.plantumlServer",
+        "markdownPreviewRTL.krokiServer",
+        "markdownPreviewRTL.webSequenceDiagramsServer",
+        "markdownPreviewRTL.webSequenceDiagramsApiKey",
+        "markdownPreviewRTL.mathRenderingOnlineService",
+        "markdownPreviewRTL.aiTranslationProvider",
+        "markdownPreviewRTL.aiTranslationModel",
+        "markdownPreviewRTL.puppeteerArgs",
+        "markdownPreviewRTL.mathjaxScriptSrc",
+        "markdownPreviewRTL.mathjaxV3ScriptSrc",
+        "markdownPreviewRTL.jsdelivrCdnHost",
+        "markdownPreviewRTL.imageUploader",
+        "markdownPreviewRTL.imageFolderPath",
+        "markdownPreviewRTL.qiniuAccessKey",
+        "markdownPreviewRTL.qiniuSecretKey",
+        "markdownPreviewRTL.qiniuBucket",
+        "markdownPreviewRTL.qiniuDomain",
+        "markdownPreviewRTL.configPath",
+        "markdownPreviewRTL.protocolsWhiteList"
       ]
     }
   },
@@ -80,202 +88,202 @@
   "contributes": {
     "commands": [
       {
-        "command": "markdown-preview-enhanced.openGraphView",
-        "title": "%markdown-preview-enhanced.openGraphView.title%",
+        "command": "markdownPreviewRTL.openGraphView",
+        "title": "%markdownPreviewRTL.openGraphView.title%",
         "icon": "$(type-hierarchy)"
       },
       {
-        "command": "markdown-preview-enhanced.openPreviewToTheSide",
-        "title": "%markdown-preview-enhanced.openPreviewToTheSide.title%",
+        "command": "markdownPreviewRTL.openPreviewToTheSide",
+        "title": "%markdownPreviewRTL.openPreviewToTheSide.title%",
         "icon": {
           "light": "./media/preview-right-light.svg",
           "dark": "./media/preview-right-dark.svg"
         }
       },
       {
-        "command": "markdown-preview-enhanced.openPreview",
-        "title": "%markdown-preview-enhanced.openPreview.title%",
+        "command": "markdownPreviewRTL.openPreview",
+        "title": "%markdownPreviewRTL.openPreview.title%",
         "icon": {
           "light": "./media/preview-right-light.svg",
           "dark": "./media/preview-right-dark.svg"
         }
       },
       {
-        "command": "markdown-preview-enhanced.openLockedPreviewToTheSide",
-        "title": "%markdown-preview-enhanced.openLockedPreviewToTheSide.title%"
+        "command": "markdownPreviewRTL.openLockedPreviewToTheSide",
+        "title": "%markdownPreviewRTL.openLockedPreviewToTheSide.title%"
       },
       {
-        "command": "markdown-preview-enhanced.togglePreviewLock",
-        "title": "%markdown-preview-enhanced.togglePreviewLock.title%"
+        "command": "markdownPreviewRTL.togglePreviewLock",
+        "title": "%markdownPreviewRTL.togglePreviewLock.title%"
       },
       {
-        "command": "markdown-preview-enhanced.copyBlockReference",
-        "title": "%markdown-preview-enhanced.copyBlockReference.title%"
+        "command": "markdownPreviewRTL.copyBlockReference",
+        "title": "%markdownPreviewRTL.copyBlockReference.title%"
       },
       {
-        "command": "markdown-preview-enhanced.copyCurrentSourceRelativePath",
-        "title": "%markdown-preview-enhanced.copyCurrentSourceRelativePath.title%"
+        "command": "markdownPreviewRTL.copyCurrentSourceRelativePath",
+        "title": "%markdownPreviewRTL.copyCurrentSourceRelativePath.title%"
       },
       {
-        "command": "markdown-preview-enhanced.copyCurrentSourcePath",
-        "title": "%markdown-preview-enhanced.copyCurrentSourcePath.title%"
+        "command": "markdownPreviewRTL.copyCurrentSourcePath",
+        "title": "%markdownPreviewRTL.copyCurrentSourcePath.title%"
       },
       {
-        "command": "markdown-preview-enhanced.openCurrentSourceInEditor",
-        "title": "%markdown-preview-enhanced.openCurrentSourceInEditor.title%"
+        "command": "markdownPreviewRTL.openCurrentSourceInEditor",
+        "title": "%markdownPreviewRTL.openCurrentSourceInEditor.title%"
       },
       {
-        "command": "markdown-preview-enhanced.openCurrentSourceInEditorAndClosePreview",
-        "title": "%markdown-preview-enhanced.openCurrentSourceInEditorAndClosePreview.title%"
+        "command": "markdownPreviewRTL.openCurrentSourceInEditorAndClosePreview",
+        "title": "%markdownPreviewRTL.openCurrentSourceInEditorAndClosePreview.title%"
       },
       {
-        "command": "markdown-preview-enhanced.toggleScrollSync",
-        "title": "%markdown-preview-enhanced.toggleScrollSync.title%"
+        "command": "markdownPreviewRTL.toggleScrollSync",
+        "title": "%markdownPreviewRTL.toggleScrollSync.title%"
       },
       {
-        "command": "markdown-preview-enhanced.toggleLiveUpdate",
-        "title": "%markdown-preview-enhanced.toggleLiveUpdate.title%"
+        "command": "markdownPreviewRTL.toggleLiveUpdate",
+        "title": "%markdownPreviewRTL.toggleLiveUpdate.title%"
       },
       {
-        "command": "markdown-preview-enhanced.toggleBreakOnSingleNewLine",
-        "title": "%markdown-preview-enhanced.toggleBreakOnSingleNewLine.title%"
+        "command": "markdownPreviewRTL.toggleBreakOnSingleNewLine",
+        "title": "%markdownPreviewRTL.toggleBreakOnSingleNewLine.title%"
       },
       {
-        "command": "markdown-preview-enhanced.openImageHelper",
-        "title": "%markdown-preview-enhanced.openImageHelper.title%"
+        "command": "markdownPreviewRTL.openImageHelper",
+        "title": "%markdownPreviewRTL.openImageHelper.title%"
       },
       {
-        "command": "markdown-preview-enhanced.runAllCodeChunks",
-        "title": "%markdown-preview-enhanced.runAllCodeChunks.title%"
+        "command": "markdownPreviewRTL.runAllCodeChunks",
+        "title": "%markdownPreviewRTL.runAllCodeChunks.title%"
       },
       {
-        "command": "markdown-preview-enhanced.runCodeChunk",
-        "title": "%markdown-preview-enhanced.runCodeChunk.title%"
+        "command": "markdownPreviewRTL.runCodeChunk",
+        "title": "%markdownPreviewRTL.runCodeChunk.title%"
       },
       {
-        "command": "markdown-preview-enhanced.syncPreview",
-        "title": "%markdown-preview-enhanced.syncPreview.title%"
+        "command": "markdownPreviewRTL.syncPreview",
+        "title": "%markdownPreviewRTL.syncPreview.title%"
       },
       {
-        "command": "markdown-preview-enhanced.customizeCss",
-        "title": "%markdown-preview-enhanced.customizeCss.title%",
+        "command": "markdownPreviewRTL.customizeCss",
+        "title": "%markdownPreviewRTL.customizeCss.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.customizeCssInWorkspace",
-        "title": "%markdown-preview-enhanced.customizeCssInWorkspace.title%"
+        "command": "markdownPreviewRTL.customizeCssInWorkspace",
+        "title": "%markdownPreviewRTL.customizeCssInWorkspace.title%"
       },
       {
-        "command": "markdown-preview-enhanced.insertNewSlide",
-        "title": "%markdown-preview-enhanced.insertNewSlide.title%"
+        "command": "markdownPreviewRTL.insertNewSlide",
+        "title": "%markdownPreviewRTL.insertNewSlide.title%"
       },
       {
-        "command": "markdown-preview-enhanced.insertTable",
-        "title": "%markdown-preview-enhanced.insertTable.title%"
+        "command": "markdownPreviewRTL.insertTable",
+        "title": "%markdownPreviewRTL.insertTable.title%"
       },
       {
-        "command": "markdown-preview-enhanced.insertPagebreak",
-        "title": "%markdown-preview-enhanced.insertPagebreak.title%"
+        "command": "markdownPreviewRTL.insertPagebreak",
+        "title": "%markdownPreviewRTL.insertPagebreak.title%"
       },
       {
-        "command": "markdown-preview-enhanced.createTOC",
-        "title": "%markdown-preview-enhanced.createTOC.title%",
+        "command": "markdownPreviewRTL.createTOC",
+        "title": "%markdownPreviewRTL.createTOC.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.openConfigScript",
-        "title": "%markdown-preview-enhanced.openConfigScript.title%",
+        "command": "markdownPreviewRTL.openConfigScript",
+        "title": "%markdownPreviewRTL.openConfigScript.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.extendParser",
-        "title": "%markdown-preview-enhanced.extendParser.title%",
+        "command": "markdownPreviewRTL.extendParser",
+        "title": "%markdownPreviewRTL.extendParser.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.customizePreviewHtmlHead",
-        "title": "%markdown-preview-enhanced.customizePreviewHtmlHead.title%",
+        "command": "markdownPreviewRTL.customizePreviewHtmlHead",
+        "title": "%markdownPreviewRTL.customizePreviewHtmlHead.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.openConfigScriptInWorkspace",
-        "title": "%markdown-preview-enhanced.openConfigScriptInWorkspace.title%"
+        "command": "markdownPreviewRTL.openConfigScriptInWorkspace",
+        "title": "%markdownPreviewRTL.openConfigScriptInWorkspace.title%"
       },
       {
-        "command": "markdown-preview-enhanced.extendParserInWorkspace",
-        "title": "%markdown-preview-enhanced.extendParserInWorkspace.title%"
+        "command": "markdownPreviewRTL.extendParserInWorkspace",
+        "title": "%markdownPreviewRTL.extendParserInWorkspace.title%"
       },
       {
-        "command": "markdown-preview-enhanced.customizePreviewHtmlHeadInWorkspace",
-        "title": "%markdown-preview-enhanced.customizePreviewHtmlHeadInWorkspace.title%"
+        "command": "markdownPreviewRTL.customizePreviewHtmlHeadInWorkspace",
+        "title": "%markdownPreviewRTL.customizePreviewHtmlHeadInWorkspace.title%"
       },
       {
-        "command": "markdown-preview-enhanced.showUploadedImages",
-        "title": "%markdown-preview-enhanced.showUploadedImages.title%",
+        "command": "markdownPreviewRTL.showUploadedImages",
+        "title": "%markdownPreviewRTL.showUploadedImages.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.setAiTranslationApiKey",
-        "title": "%markdown-preview-enhanced.setAiTranslationApiKey.title%"
+        "command": "markdownPreviewRTL.setAiTranslationApiKey",
+        "title": "%markdownPreviewRTL.setAiTranslationApiKey.title%"
       },
       {
-        "command": "markdown-preview-enhanced.translateNow",
-        "title": "%markdown-preview-enhanced.translateNow.title%"
+        "command": "markdownPreviewRTL.translateNow",
+        "title": "%markdownPreviewRTL.translateNow.title%"
       },
       {
-        "command": "markdown-preview-enhanced.showOriginalTranslation",
-        "title": "%markdown-preview-enhanced.showOriginalTranslation.title%"
+        "command": "markdownPreviewRTL.showOriginalTranslation",
+        "title": "%markdownPreviewRTL.showOriginalTranslation.title%"
       },
       {
-        "command": "markdown-preview-enhanced.startCrossnoteServer",
-        "title": "%markdown-preview-enhanced.startCrossnoteServer.title%",
+        "command": "markdownPreviewRTL.startCrossnoteServer",
+        "title": "%markdownPreviewRTL.startCrossnoteServer.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.stopCrossnoteServer",
-        "title": "%markdown-preview-enhanced.stopCrossnoteServer.title%",
-        "enablement": "markdown-preview-enhanced.crossnoteServerRunning && !isWeb"
+        "command": "markdownPreviewRTL.stopCrossnoteServer",
+        "title": "%markdownPreviewRTL.stopCrossnoteServer.title%",
+        "enablement": "markdownPreviewRTL.crossnoteServerRunning && !isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.buildStandaloneWiki",
-        "title": "%markdown-preview-enhanced.buildStandaloneWiki.title%",
+        "command": "markdownPreviewRTL.buildStandaloneWiki",
+        "title": "%markdownPreviewRTL.buildStandaloneWiki.title%",
         "enablement": "!isWeb"
       },
       {
-        "command": "markdown-preview-enhanced.openPreviewInSidePanel",
-        "title": "%markdown-preview-enhanced.openPreviewInSidePanel.title%",
+        "command": "markdownPreviewRTL.openPreviewInSidePanel",
+        "title": "%markdownPreviewRTL.openPreviewInSidePanel.title%",
         "icon": {
           "light": "./media/side-panel-preview-light.svg",
           "dark": "./media/side-panel-preview-dark.svg"
         }
       },
       {
-        "command": "markdown-preview-enhanced.toggleSidePanelPreviewLock",
-        "title": "%markdown-preview-enhanced.toggleSidePanelPreviewLock.title%"
+        "command": "markdownPreviewRTL.toggleSidePanelPreviewLock",
+        "title": "%markdownPreviewRTL.toggleSidePanelPreviewLock.title%"
       },
       {
-        "command": "markdown-preview-enhanced.lockSidePanelPreview",
-        "title": "%markdown-preview-enhanced.lockSidePanelPreview.title%",
+        "command": "markdownPreviewRTL.lockSidePanelPreview",
+        "title": "%markdownPreviewRTL.lockSidePanelPreview.title%",
         "icon": "$(unlock)"
       },
       {
-        "command": "markdown-preview-enhanced.unlockSidePanelPreview",
-        "title": "%markdown-preview-enhanced.unlockSidePanelPreview.title%",
+        "command": "markdownPreviewRTL.unlockSidePanelPreview",
+        "title": "%markdownPreviewRTL.unlockSidePanelPreview.title%",
         "icon": "$(lock)"
       },
       {
-        "command": "markdown-preview-enhanced.refreshSidePanelPreview",
-        "title": "%markdown-preview-enhanced.refreshSidePanelPreview.title%",
+        "command": "markdownPreviewRTL.refreshSidePanelPreview",
+        "title": "%markdownPreviewRTL.refreshSidePanelPreview.title%",
         "icon": "$(refresh)"
       },
       {
-        "command": "markdown-preview-enhanced.openSidePanelSourceInEditor",
-        "title": "%markdown-preview-enhanced.openSidePanelSourceInEditor.title%",
+        "command": "markdownPreviewRTL.openSidePanelSourceInEditor",
+        "title": "%markdownPreviewRTL.openSidePanelSourceInEditor.title%",
         "icon": "$(go-to-file)"
       },
       {
-        "command": "markdown-preview-enhanced.popOutSidePanelPreviewToEditor",
-        "title": "%markdown-preview-enhanced.popOutSidePanelPreviewToEditor.title%",
+        "command": "markdownPreviewRTL.popOutSidePanelPreviewToEditor",
+        "title": "%markdownPreviewRTL.popOutSidePanelPreviewToEditor.title%",
         "icon": "$(link-external)"
       }
     ],
@@ -283,20 +291,20 @@
       "type": "object",
       "title": "Markdown Preview + RTL",
       "properties": {
-        "markdown-preview-enhanced.crossnoteServePort": {
-          "description": "%markdown-preview-enhanced.crossnoteServePort.description%",
+        "markdownPreviewRTL.crossnoteServePort": {
+          "description": "%markdownPreviewRTL.crossnoteServePort.description%",
           "default": 3000,
           "type": "number",
           "minimum": 0,
           "maximum": 65535
         },
-        "markdown-preview-enhanced.configPath": {
-          "markdownDescription": "%markdown-preview-enhanced.configPath.markdownDescription%",
+        "markdownPreviewRTL.configPath": {
+          "markdownDescription": "%markdownPreviewRTL.configPath.markdownDescription%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.markdownParser": {
-          "description": "%markdown-preview-enhanced.markdownParser.description%",
+        "markdownPreviewRTL.markdownParser": {
+          "description": "%markdownPreviewRTL.markdownParser.description%",
           "default": "markdown-it",
           "type": "string",
           "enum": [
@@ -305,45 +313,45 @@
             "markdown-yo"
           ],
           "enumDescriptions": [
-            "%markdown-preview-enhanced.markdownParser.enumDescriptions.0%",
-            "%markdown-preview-enhanced.markdownParser.enumDescriptions.1%",
-            "%markdown-preview-enhanced.markdownParser.enumDescriptions.2%"
+            "%markdownPreviewRTL.markdownParser.enumDescriptions.0%",
+            "%markdownPreviewRTL.markdownParser.enumDescriptions.1%",
+            "%markdownPreviewRTL.markdownParser.enumDescriptions.2%"
           ]
         },
-        "markdown-preview-enhanced.breakOnSingleNewLine": {
-          "description": "%markdown-preview-enhanced.breakOnSingleNewLine.description%",
+        "markdownPreviewRTL.breakOnSingleNewLine": {
+          "description": "%markdownPreviewRTL.breakOnSingleNewLine.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.scrollSync": {
-          "description": "%markdown-preview-enhanced.scrollSync.description%",
+        "markdownPreviewRTL.scrollSync": {
+          "description": "%markdownPreviewRTL.scrollSync.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.clickPreviewToRevealSource": {
-          "description": "%markdown-preview-enhanced.clickPreviewToRevealSource.description%",
+        "markdownPreviewRTL.clickPreviewToRevealSource": {
+          "description": "%markdownPreviewRTL.clickPreviewToRevealSource.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.highlightEditorSelectionInPreview": {
-          "description": "%markdown-preview-enhanced.highlightEditorSelectionInPreview.description%",
+        "markdownPreviewRTL.highlightEditorSelectionInPreview": {
+          "description": "%markdownPreviewRTL.highlightEditorSelectionInPreview.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.liveUpdate": {
-          "description": "%markdown-preview-enhanced.liveUpdate.description%",
+        "markdownPreviewRTL.liveUpdate": {
+          "description": "%markdownPreviewRTL.liveUpdate.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.liveUpdateDebounceMs": {
-          "description": "%markdown-preview-enhanced.liveUpdateDebounceMs.description%",
+        "markdownPreviewRTL.liveUpdateDebounceMs": {
+          "description": "%markdownPreviewRTL.liveUpdateDebounceMs.description%",
           "default": 300,
           "type": "number",
           "minimum": 0,
           "maximum": 5000
         },
-        "markdown-preview-enhanced.previewMode": {
-          "markdownDescription": "%markdown-preview-enhanced.previewMode.markdownDescription%",
+        "markdownPreviewRTL.previewMode": {
+          "markdownDescription": "%markdownPreviewRTL.previewMode.markdownDescription%",
           "type": "string",
           "enum": [
             "Single Preview",
@@ -352,23 +360,23 @@
           ],
           "default": "Single Preview"
         },
-        "markdown-preview-enhanced.showPreviewTabTitlePrefix": {
-          "description": "%markdown-preview-enhanced.showPreviewTabTitlePrefix.description%",
+        "markdownPreviewRTL.showPreviewTabTitlePrefix": {
+          "description": "%markdownPreviewRTL.showPreviewTabTitlePrefix.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited": {
-          "description": "%markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited.description%",
+        "markdownPreviewRTL.automaticallyShowPreviewOfMarkdownBeingEdited": {
+          "description": "%markdownPreviewRTL.automaticallyShowPreviewOfMarkdownBeingEdited.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.automaticallyShowPreviewInSidePanel": {
-          "description": "%markdown-preview-enhanced.automaticallyShowPreviewInSidePanel.description%",
+        "markdownPreviewRTL.automaticallyShowPreviewInSidePanel": {
+          "description": "%markdownPreviewRTL.automaticallyShowPreviewInSidePanel.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.disableAutoPreviewForUriSchemes": {
-          "markdownDescription": "%markdown-preview-enhanced.disableAutoPreviewForUriSchemes.markdownDescription%",
+        "markdownPreviewRTL.disableAutoPreviewForUriSchemes": {
+          "markdownDescription": "%markdownPreviewRTL.disableAutoPreviewForUriSchemes.markdownDescription%",
           "default": [
             "vscode-notebook-cell"
           ],
@@ -377,20 +385,20 @@
             "type": "string"
           }
         },
-        "markdown-preview-enhanced.disableAutoPreviewForFilePatterns": {
-          "markdownDescription": "%markdown-preview-enhanced.disableAutoPreviewForFilePatterns.markdownDescription%",
+        "markdownPreviewRTL.disableAutoPreviewForFilePatterns": {
+          "markdownDescription": "%markdownPreviewRTL.disableAutoPreviewForFilePatterns.markdownDescription%",
           "default": [],
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "markdown-preview-enhanced.previewFontFamily": {
-          "description": "%markdown-preview-enhanced.previewFontFamily.description%",
+        "markdownPreviewRTL.previewFontFamily": {
+          "description": "%markdownPreviewRTL.previewFontFamily.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.previewColorScheme": {
+        "markdownPreviewRTL.previewColorScheme": {
           "type": "string",
           "enum": [
             "selectedPreviewTheme",
@@ -399,18 +407,18 @@
           ],
           "default": "selectedPreviewTheme",
           "markdownEnumDescriptions": [
-            "%markdown-preview-enhanced.previewColorScheme.markdownEnumDescriptions.0%",
-            "%markdown-preview-enhanced.previewColorScheme.markdownEnumDescriptions.1%",
-            "%markdown-preview-enhanced.previewColorScheme.markdownEnumDescriptions.2%"
+            "%markdownPreviewRTL.previewColorScheme.markdownEnumDescriptions.0%",
+            "%markdownPreviewRTL.previewColorScheme.markdownEnumDescriptions.1%",
+            "%markdownPreviewRTL.previewColorScheme.markdownEnumDescriptions.2%"
           ]
         },
-        "markdown-preview-enhanced.enableTypographer": {
-          "description": "%markdown-preview-enhanced.enableTypographer.description%",
+        "markdownPreviewRTL.enableTypographer": {
+          "description": "%markdownPreviewRTL.enableTypographer.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.mathRenderingOption": {
-          "description": "%markdown-preview-enhanced.mathRenderingOption.description%",
+        "markdownPreviewRTL.mathRenderingOption": {
+          "description": "%markdownPreviewRTL.mathRenderingOption.description%",
           "default": "KaTeX",
           "type": "string",
           "enum": [
@@ -419,8 +427,8 @@
             "None"
           ]
         },
-        "markdown-preview-enhanced.mathInlineDelimiters": {
-          "description": "%markdown-preview-enhanced.mathInlineDelimiters.description%",
+        "markdownPreviewRTL.mathInlineDelimiters": {
+          "description": "%markdownPreviewRTL.mathInlineDelimiters.description%",
           "default": [
             [
               "$",
@@ -433,8 +441,8 @@
           ],
           "type": "array"
         },
-        "markdown-preview-enhanced.mathBlockDelimiters": {
-          "description": "%markdown-preview-enhanced.mathBlockDelimiters.description%",
+        "markdownPreviewRTL.mathBlockDelimiters": {
+          "description": "%markdownPreviewRTL.mathBlockDelimiters.description%",
           "default": [
             [
               "$$",
@@ -447,8 +455,8 @@
           ],
           "type": "array"
         },
-        "markdown-preview-enhanced.mathRenderingOnlineService": {
-          "description": "%markdown-preview-enhanced.mathRenderingOnlineService.description%",
+        "markdownPreviewRTL.mathRenderingOnlineService": {
+          "description": "%markdownPreviewRTL.mathRenderingOnlineService.description%",
           "default": "https://latex.codecogs.com/gif.latex",
           "type": "string",
           "enum": [
@@ -457,64 +465,64 @@
             "https://latex.codecogs.com/png.latex"
           ]
         },
-        "markdown-preview-enhanced.mathjaxScriptSrc": {
-          "description": "%markdown-preview-enhanced.mathjaxScriptSrc.description%",
+        "markdownPreviewRTL.mathjaxScriptSrc": {
+          "description": "%markdownPreviewRTL.mathjaxScriptSrc.description%",
           "default": "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js",
           "type": "string"
         },
-        "markdown-preview-enhanced.mathjaxV3ScriptSrc": {
-          "markdownDeprecationMessage": "This setting has been renamed to `#markdown-preview-enhanced.mathjaxScriptSrc#` and the default now loads MathJax v4. Please move your value to the new setting.",
-          "deprecationMessage": "This setting has been renamed to markdown-preview-enhanced.mathjaxScriptSrc and the default now loads MathJax v4. Please move your value to the new setting.",
+        "markdownPreviewRTL.mathjaxV3ScriptSrc": {
+          "markdownDeprecationMessage": "This setting has been renamed to `#markdownPreviewRTL.mathjaxScriptSrc#` and the default now loads MathJax v4. Please move your value to the new setting.",
+          "deprecationMessage": "This setting has been renamed to markdownPreviewRTL.mathjaxScriptSrc and the default now loads MathJax v4. Please move your value to the new setting.",
           "type": "string"
         },
-        "markdown-preview-enhanced.enableWikiLinkSyntax": {
-          "description": "%markdown-preview-enhanced.enableWikiLinkSyntax.description%",
+        "markdownPreviewRTL.enableWikiLinkSyntax": {
+          "description": "%markdownPreviewRTL.enableWikiLinkSyntax.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableLinkify": {
-          "description": "%markdown-preview-enhanced.enableLinkify.description%",
+        "markdownPreviewRTL.enableLinkify": {
+          "description": "%markdownPreviewRTL.enableLinkify.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.useGitHubStylePipedLink": {
-          "description": "%markdown-preview-enhanced.useGitHubStylePipedLink.description%",
+        "markdownPreviewRTL.useGitHubStylePipedLink": {
+          "description": "%markdownPreviewRTL.useGitHubStylePipedLink.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableEmojiSyntax": {
-          "description": "%markdown-preview-enhanced.enableEmojiSyntax.description%",
+        "markdownPreviewRTL.enableEmojiSyntax": {
+          "description": "%markdownPreviewRTL.enableEmojiSyntax.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableExtendedTableSyntax": {
-          "description": "%markdown-preview-enhanced.enableExtendedTableSyntax.description%",
+        "markdownPreviewRTL.enableExtendedTableSyntax": {
+          "description": "%markdownPreviewRTL.enableExtendedTableSyntax.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableCriticMarkupSyntax": {
-          "description": "%markdown-preview-enhanced.enableCriticMarkupSyntax.description%",
+        "markdownPreviewRTL.enableCriticMarkupSyntax": {
+          "description": "%markdownPreviewRTL.enableCriticMarkupSyntax.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableTagSyntax": {
-          "description": "%markdown-preview-enhanced.enableTagSyntax.description%",
+        "markdownPreviewRTL.enableTagSyntax": {
+          "description": "%markdownPreviewRTL.enableTagSyntax.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.maxNoteFileSize": {
-          "markdownDescription": "%markdown-preview-enhanced.maxNoteFileSize.markdownDescription%",
+        "markdownPreviewRTL.maxNoteFileSize": {
+          "markdownDescription": "%markdownPreviewRTL.maxNoteFileSize.markdownDescription%",
           "default": 5242880,
           "type": "number",
           "minimum": 0
         },
-        "markdown-preview-enhanced.wikiLinkTargetFileExtension": {
-          "markdownDescription": "%markdown-preview-enhanced.wikiLinkTargetFileExtension.markdownDescription%",
+        "markdownPreviewRTL.wikiLinkTargetFileExtension": {
+          "markdownDescription": "%markdownPreviewRTL.wikiLinkTargetFileExtension.markdownDescription%",
           "default": ".md",
           "type": "string"
         },
-        "markdown-preview-enhanced.wikiLinkResolution": {
-          "markdownDescription": "%markdown-preview-enhanced.wikiLinkResolution.markdownDescription%",
+        "markdownPreviewRTL.wikiLinkResolution": {
+          "markdownDescription": "%markdownPreviewRTL.wikiLinkResolution.markdownDescription%",
           "default": "relative",
           "type": "string",
           "enum": [
@@ -523,13 +531,13 @@
             "absolute"
           ],
           "enumDescriptions": [
-            "%markdown-preview-enhanced.wikiLinkResolution.enumDescriptions.0%",
-            "%markdown-preview-enhanced.wikiLinkResolution.enumDescriptions.1%",
-            "%markdown-preview-enhanced.wikiLinkResolution.enumDescriptions.2%"
+            "%markdownPreviewRTL.wikiLinkResolution.enumDescriptions.0%",
+            "%markdownPreviewRTL.wikiLinkResolution.enumDescriptions.1%",
+            "%markdownPreviewRTL.wikiLinkResolution.enumDescriptions.2%"
           ]
         },
-        "markdown-preview-enhanced.wikiLinkTargetFileNameChangeCase": {
-          "markdownDescription": "%markdown-preview-enhanced.wikiLinkTargetFileNameChangeCase.markdownDescription%",
+        "markdownPreviewRTL.wikiLinkTargetFileNameChangeCase": {
+          "markdownDescription": "%markdownPreviewRTL.wikiLinkTargetFileNameChangeCase.markdownDescription%",
           "default": "none",
           "type": "string",
           "enum": [
@@ -550,8 +558,8 @@
             "upperCase"
           ]
         },
-        "markdown-preview-enhanced.frontMatterRenderingOption": {
-          "description": "%markdown-preview-enhanced.frontMatterRenderingOption.description%",
+        "markdownPreviewRTL.frontMatterRenderingOption": {
+          "description": "%markdownPreviewRTL.frontMatterRenderingOption.description%",
           "type": "string",
           "enum": [
             "none",
@@ -560,15 +568,15 @@
             "code block"
           ],
           "enumDescriptions": [
-            "%markdown-preview-enhanced.frontMatterRenderingOption.enumDescriptions.0%",
-            "%markdown-preview-enhanced.frontMatterRenderingOption.enumDescriptions.1%",
-            "%markdown-preview-enhanced.frontMatterRenderingOption.enumDescriptions.2%",
-            "%markdown-preview-enhanced.frontMatterRenderingOption.enumDescriptions.3%"
+            "%markdownPreviewRTL.frontMatterRenderingOption.enumDescriptions.0%",
+            "%markdownPreviewRTL.frontMatterRenderingOption.enumDescriptions.1%",
+            "%markdownPreviewRTL.frontMatterRenderingOption.enumDescriptions.2%",
+            "%markdownPreviewRTL.frontMatterRenderingOption.enumDescriptions.3%"
           ],
           "default": "none"
         },
-        "markdown-preview-enhanced.mermaidTheme": {
-          "description": "%markdown-preview-enhanced.mermaidTheme.description%",
+        "markdownPreviewRTL.mermaidTheme": {
+          "description": "%markdownPreviewRTL.mermaidTheme.description%",
           "default": "default",
           "type": "string",
           "enum": [
@@ -579,8 +587,8 @@
             "null"
           ]
         },
-        "markdown-preview-enhanced.codeBlockTheme": {
-          "description": "%markdown-preview-enhanced.codeBlockTheme.description%",
+        "markdownPreviewRTL.codeBlockTheme": {
+          "description": "%markdownPreviewRTL.codeBlockTheme.description%",
           "default": "auto.css",
           "type": "string",
           "enum": [
@@ -611,8 +619,8 @@
             "xonokai.css"
           ]
         },
-        "markdown-preview-enhanced.previewTheme": {
-          "description": "%markdown-preview-enhanced.previewTheme.description%",
+        "markdownPreviewRTL.previewTheme": {
+          "description": "%markdownPreviewRTL.previewTheme.description%",
           "default": "github-light.css",
           "type": "string",
           "enum": [
@@ -635,27 +643,27 @@
             "vue.css"
           ],
           "markdownEnumDescriptions": [
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.0%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.1%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.2%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.3%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.4%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.5%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.6%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.7%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.8%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.9%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.10%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.11%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.12%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.13%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.14%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.15%",
-            "%markdown-preview-enhanced.previewTheme.markdownEnumDescriptions.16%"
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.0%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.1%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.2%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.3%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.4%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.5%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.6%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.7%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.8%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.9%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.10%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.11%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.12%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.13%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.14%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.15%",
+            "%markdownPreviewRTL.previewTheme.markdownEnumDescriptions.16%"
           ]
         },
-        "markdown-preview-enhanced.revealjsTheme": {
-          "description": "%markdown-preview-enhanced.revealjsTheme.description%",
+        "markdownPreviewRTL.revealjsTheme": {
+          "description": "%markdownPreviewRTL.revealjsTheme.description%",
           "default": "white.css",
           "type": "string",
           "enum": [
@@ -677,18 +685,18 @@
             "none.css"
           ]
         },
-        "markdown-preview-enhanced.protocolsWhiteList": {
-          "description": "%markdown-preview-enhanced.protocolsWhiteList.description%",
+        "markdownPreviewRTL.protocolsWhiteList": {
+          "description": "%markdownPreviewRTL.protocolsWhiteList.description%",
           "default": "http://, https://, atom://, file://, mailto:, tel:",
           "type": "string"
         },
-        "markdown-preview-enhanced.imageFolderPath": {
-          "description": "%markdown-preview-enhanced.imageFolderPath.description%",
+        "markdownPreviewRTL.imageFolderPath": {
+          "description": "%markdownPreviewRTL.imageFolderPath.description%",
           "default": "/assets",
           "type": "string"
         },
-        "markdown-preview-enhanced.imageUploader": {
-          "description": "%markdown-preview-enhanced.imageUploader.description%",
+        "markdownPreviewRTL.imageUploader": {
+          "description": "%markdownPreviewRTL.imageUploader.description%",
           "default": "imgur",
           "type": "string",
           "enum": [
@@ -697,32 +705,32 @@
             "qiniu"
           ]
         },
-        "markdown-preview-enhanced.qiniuAccessKey": {
+        "markdownPreviewRTL.qiniuAccessKey": {
           "type": "string",
           "default": "",
-          "description": "%markdown-preview-enhanced.qiniuAccessKey.description%"
+          "description": "%markdownPreviewRTL.qiniuAccessKey.description%"
         },
-        "markdown-preview-enhanced.qiniuSecretKey": {
+        "markdownPreviewRTL.qiniuSecretKey": {
           "type": "string",
           "default": "",
-          "description": "%markdown-preview-enhanced.qiniuSecretKey.description%"
+          "description": "%markdownPreviewRTL.qiniuSecretKey.description%"
         },
-        "markdown-preview-enhanced.qiniuBucket": {
+        "markdownPreviewRTL.qiniuBucket": {
           "type": "string",
           "default": "",
-          "description": "%markdown-preview-enhanced.qiniuBucket.description%"
+          "description": "%markdownPreviewRTL.qiniuBucket.description%"
         },
-        "markdown-preview-enhanced.qiniuDomain": {
+        "markdownPreviewRTL.qiniuDomain": {
           "type": "string",
           "default": "http://",
-          "description": "%markdown-preview-enhanced.qiniuDomain.description%"
+          "description": "%markdownPreviewRTL.qiniuDomain.description%"
         },
-        "markdown-preview-enhanced.printBackground": {
-          "description": "%markdown-preview-enhanced.printBackground.description%",
+        "markdownPreviewRTL.printBackground": {
+          "description": "%markdownPreviewRTL.printBackground.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.exportColorScheme": {
+        "markdownPreviewRTL.exportColorScheme": {
           "type": "string",
           "enum": [
             "theme",
@@ -730,62 +738,62 @@
           ],
           "default": "theme",
           "markdownEnumDescriptions": [
-            "%markdown-preview-enhanced.exportColorScheme.markdownEnumDescriptions.0%",
-            "%markdown-preview-enhanced.exportColorScheme.markdownEnumDescriptions.1%"
+            "%markdownPreviewRTL.exportColorScheme.markdownEnumDescriptions.0%",
+            "%markdownPreviewRTL.exportColorScheme.markdownEnumDescriptions.1%"
           ]
         },
-        "markdown-preview-enhanced.chromePath": {
-          "description": "%markdown-preview-enhanced.chromePath.description%",
+        "markdownPreviewRTL.chromePath": {
+          "description": "%markdownPreviewRTL.chromePath.description%",
           "default": "",
           "type": "string",
           "scope": "machine"
         },
-        "markdown-preview-enhanced.imageMagickPath": {
-          "description": "%markdown-preview-enhanced.imageMagickPath.description%",
+        "markdownPreviewRTL.imageMagickPath": {
+          "description": "%markdownPreviewRTL.imageMagickPath.description%",
           "default": "",
           "type": "string",
           "scope": "machine"
         },
-        "markdown-preview-enhanced.pandocPath": {
-          "description": "%markdown-preview-enhanced.pandocPath.description%",
+        "markdownPreviewRTL.pandocPath": {
+          "description": "%markdownPreviewRTL.pandocPath.description%",
           "default": "pandoc",
           "type": "string",
           "scope": "machine"
         },
-        "markdown-preview-enhanced.markdownYoBinaryPath": {
-          "description": "%markdown-preview-enhanced.markdownYoBinaryPath.description%",
+        "markdownPreviewRTL.markdownYoBinaryPath": {
+          "description": "%markdownPreviewRTL.markdownYoBinaryPath.description%",
           "default": "",
           "type": "string",
           "scope": "machine"
         },
-        "markdown-preview-enhanced.pandocMarkdownFlavor": {
-          "description": "%markdown-preview-enhanced.pandocMarkdownFlavor.description%",
+        "markdownPreviewRTL.pandocMarkdownFlavor": {
+          "description": "%markdownPreviewRTL.pandocMarkdownFlavor.description%",
           "default": "markdown-raw_tex+tex_math_single_backslash",
           "type": "string"
         },
-        "markdown-preview-enhanced.pandocArguments": {
-          "description": "%markdown-preview-enhanced.pandocArguments.description%",
+        "markdownPreviewRTL.pandocArguments": {
+          "description": "%markdownPreviewRTL.pandocArguments.description%",
           "default": [],
           "type": "array"
         },
-        "markdown-preview-enhanced.latexEngine": {
-          "description": "%markdown-preview-enhanced.latexEngine.description%",
+        "markdownPreviewRTL.latexEngine": {
+          "description": "%markdownPreviewRTL.latexEngine.description%",
           "default": "pdflatex",
           "type": "string"
         },
-        "markdown-preview-enhanced.enableScriptExecution": {
-          "description": "%markdown-preview-enhanced.enableScriptExecution.description%",
+        "markdownPreviewRTL.enableScriptExecution": {
+          "description": "%markdownPreviewRTL.enableScriptExecution.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enablePreviewScripts": {
-          "description": "%markdown-preview-enhanced.enablePreviewScripts.description%",
+        "markdownPreviewRTL.enablePreviewScripts": {
+          "description": "%markdownPreviewRTL.enablePreviewScripts.description%",
           "scope": "application",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.additionalLinkSchemes": {
-          "markdownDescription": "%markdown-preview-enhanced.additionalLinkSchemes.markdownDescription%",
+        "markdownPreviewRTL.additionalLinkSchemes": {
+          "markdownDescription": "%markdownPreviewRTL.additionalLinkSchemes.markdownDescription%",
           "scope": "application",
           "default": [],
           "type": "array",
@@ -794,89 +802,89 @@
             "pattern": "^(?!(?:javascript|vbscript|data|command|blob|filesystem|file|vscode|vscode-insiders)$)[a-zA-Z][a-zA-Z0-9+.-]*$"
           }
         },
-        "markdown-preview-enhanced.enableHTML5Embed": {
-          "description": "%markdown-preview-enhanced.enableHTML5Embed.description%",
+        "markdownPreviewRTL.enableHTML5Embed": {
+          "description": "%markdownPreviewRTL.enableHTML5Embed.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.HTML5EmbedUseImageSyntax": {
-          "description": "%markdown-preview-enhanced.HTML5EmbedUseImageSyntax.description%",
+        "markdownPreviewRTL.HTML5EmbedUseImageSyntax": {
+          "description": "%markdownPreviewRTL.HTML5EmbedUseImageSyntax.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.HTML5EmbedUseLinkSyntax": {
-          "description": "%markdown-preview-enhanced.HTML5EmbedUseLinkSyntax.description%",
+        "markdownPreviewRTL.HTML5EmbedUseLinkSyntax": {
+          "description": "%markdownPreviewRTL.HTML5EmbedUseLinkSyntax.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.HTML5EmbedIsAllowedHttp": {
-          "description": "%markdown-preview-enhanced.HTML5EmbedIsAllowedHttp.description%",
+        "markdownPreviewRTL.HTML5EmbedIsAllowedHttp": {
+          "description": "%markdownPreviewRTL.HTML5EmbedIsAllowedHttp.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.HTML5EmbedAudioAttributes": {
-          "description": "%markdown-preview-enhanced.HTML5EmbedAudioAttributes.description%",
+        "markdownPreviewRTL.HTML5EmbedAudioAttributes": {
+          "description": "%markdownPreviewRTL.HTML5EmbedAudioAttributes.description%",
           "default": "controls preload=\"metadata\" width=\"320\"",
           "type": "string"
         },
-        "markdown-preview-enhanced.HTML5EmbedVideoAttributes": {
-          "description": "%markdown-preview-enhanced.HTML5EmbedVideoAttributes.description%",
+        "markdownPreviewRTL.HTML5EmbedVideoAttributes": {
+          "description": "%markdownPreviewRTL.HTML5EmbedVideoAttributes.description%",
           "default": "controls preload=\"metadata\" width=\"320\" height=\"240\"",
           "type": "string"
         },
-        "markdown-preview-enhanced.puppeteerWaitForTimeout": {
-          "description": "%markdown-preview-enhanced.puppeteerWaitForTimeout.description%",
+        "markdownPreviewRTL.puppeteerWaitForTimeout": {
+          "description": "%markdownPreviewRTL.puppeteerWaitForTimeout.description%",
           "default": 0,
           "type": "number"
         },
-        "markdown-preview-enhanced.puppeteerArgs": {
-          "description": "%markdown-preview-enhanced.puppeteerArgs.description%",
+        "markdownPreviewRTL.puppeteerArgs": {
+          "description": "%markdownPreviewRTL.puppeteerArgs.description%",
           "default": [],
           "type": "array"
         },
-        "markdown-preview-enhanced.plantumlServer": {
-          "description": "%markdown-preview-enhanced.plantumlServer.description%",
+        "markdownPreviewRTL.plantumlServer": {
+          "description": "%markdownPreviewRTL.plantumlServer.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.hideDefaultVSCodeMarkdownPreviewButtons": {
-          "description": "%markdown-preview-enhanced.hideDefaultVSCodeMarkdownPreviewButtons.description%",
+        "markdownPreviewRTL.hideDefaultVSCodeMarkdownPreviewButtons": {
+          "description": "%markdownPreviewRTL.hideDefaultVSCodeMarkdownPreviewButtons.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.jsdelivrCdnHost": {
-          "markdownDescription": "%markdown-preview-enhanced.jsdelivrCdnHost.markdownDescription%",
+        "markdownPreviewRTL.jsdelivrCdnHost": {
+          "markdownDescription": "%markdownPreviewRTL.jsdelivrCdnHost.markdownDescription%",
           "default": "cdn.jsdelivr.net",
           "type": "string"
         },
-        "markdown-preview-enhanced.plantumlJarPath": {
-          "description": "%markdown-preview-enhanced.plantumlJarPath.description%",
+        "markdownPreviewRTL.plantumlJarPath": {
+          "description": "%markdownPreviewRTL.plantumlJarPath.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.krokiServer": {
-          "description": "%markdown-preview-enhanced.krokiServer.description%",
+        "markdownPreviewRTL.krokiServer": {
+          "description": "%markdownPreviewRTL.krokiServer.description%",
           "default": "https://kroki.io",
           "type": "string"
         },
-        "markdown-preview-enhanced.webSequenceDiagramsServer": {
-          "description": "%markdown-preview-enhanced.webSequenceDiagramsServer.description%",
+        "markdownPreviewRTL.webSequenceDiagramsServer": {
+          "description": "%markdownPreviewRTL.webSequenceDiagramsServer.description%",
           "default": "https://www.websequencediagrams.com",
           "type": "string"
         },
-        "markdown-preview-enhanced.webSequenceDiagramsApiKey": {
-          "description": "%markdown-preview-enhanced.webSequenceDiagramsApiKey.description%",
+        "markdownPreviewRTL.webSequenceDiagramsApiKey": {
+          "description": "%markdownPreviewRTL.webSequenceDiagramsApiKey.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.d2Path": {
-          "description": "%markdown-preview-enhanced.d2Path.description%",
+        "markdownPreviewRTL.d2Path": {
+          "description": "%markdownPreviewRTL.d2Path.description%",
           "default": "d2",
           "type": "string",
           "scope": "machine"
         },
-        "markdown-preview-enhanced.d2Layout": {
-          "description": "%markdown-preview-enhanced.d2Layout.description%",
+        "markdownPreviewRTL.d2Layout": {
+          "description": "%markdownPreviewRTL.d2Layout.description%",
           "default": "dagre",
           "type": "string",
           "enum": [
@@ -885,8 +893,8 @@
             "tala"
           ]
         },
-        "markdown-preview-enhanced.d2Theme": {
-          "description": "%markdown-preview-enhanced.d2Theme.description%",
+        "markdownPreviewRTL.d2Theme": {
+          "description": "%markdownPreviewRTL.d2Theme.description%",
           "default": 0,
           "type": "number",
           "enum": [
@@ -934,13 +942,13 @@
             "C4"
           ]
         },
-        "markdown-preview-enhanced.d2Sketch": {
-          "description": "%markdown-preview-enhanced.d2Sketch.description%",
+        "markdownPreviewRTL.d2Sketch": {
+          "description": "%markdownPreviewRTL.d2Sketch.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.markdownFileExtensions": {
-          "description": "%markdown-preview-enhanced.markdownFileExtensions.description%",
+        "markdownPreviewRTL.markdownFileExtensions": {
+          "description": "%markdownPreviewRTL.markdownFileExtensions.description%",
           "default": [
             ".md",
             ".markdown",
@@ -953,58 +961,58 @@
           ],
           "type": "array"
         },
-        "markdown-preview-enhanced.alwaysShowBacklinksInPreview": {
-          "description": "%markdown-preview-enhanced.alwaysShowBacklinksInPreview.description%",
+        "markdownPreviewRTL.alwaysShowBacklinksInPreview": {
+          "description": "%markdownPreviewRTL.alwaysShowBacklinksInPreview.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enablePreviewZenMode": {
-          "description": "%markdown-preview-enhanced.enablePreviewZenMode.description%",
+        "markdownPreviewRTL.enablePreviewZenMode": {
+          "description": "%markdownPreviewRTL.enablePreviewZenMode.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.useVSCodeThemeForContextMenu": {
-          "description": "%markdown-preview-enhanced.useVSCodeThemeForContextMenu.description%",
+        "markdownPreviewRTL.useVSCodeThemeForContextMenu": {
+          "description": "%markdownPreviewRTL.useVSCodeThemeForContextMenu.description%",
           "default": false,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enablePreviewContextMenu": {
-          "description": "%markdown-preview-enhanced.enablePreviewContextMenu.description%",
+        "markdownPreviewRTL.enablePreviewContextMenu": {
+          "description": "%markdownPreviewRTL.enablePreviewContextMenu.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enablePreviewContextMenuAnimation": {
-          "description": "%markdown-preview-enhanced.enablePreviewContextMenuAnimation.description%",
+        "markdownPreviewRTL.enablePreviewContextMenuAnimation": {
+          "description": "%markdownPreviewRTL.enablePreviewContextMenuAnimation.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableImageLightbox": {
-          "description": "%markdown-preview-enhanced.enableImageLightbox.description%",
+        "markdownPreviewRTL.enableImageLightbox": {
+          "description": "%markdownPreviewRTL.enableImageLightbox.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.enableMermaidZoom": {
-          "description": "%markdown-preview-enhanced.enableMermaidZoom.description%",
+        "markdownPreviewRTL.enableMermaidZoom": {
+          "description": "%markdownPreviewRTL.enableMermaidZoom.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.mouseWheelZoom": {
-          "description": "%markdown-preview-enhanced.mouseWheelZoom.description%",
+        "markdownPreviewRTL.mouseWheelZoom": {
+          "description": "%markdownPreviewRTL.mouseWheelZoom.description%",
           "default": true,
           "type": "boolean"
         },
-        "markdown-preview-enhanced.aiTranslationProvider": {
-          "description": "%markdown-preview-enhanced.aiTranslationProvider.description%",
+        "markdownPreviewRTL.aiTranslationProvider": {
+          "description": "%markdownPreviewRTL.aiTranslationProvider.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.aiTranslationModel": {
-          "description": "%markdown-preview-enhanced.aiTranslationModel.description%",
+        "markdownPreviewRTL.aiTranslationModel": {
+          "description": "%markdownPreviewRTL.aiTranslationModel.description%",
           "default": "",
           "type": "string"
         },
-        "markdown-preview-enhanced.aiTranslationAutoUpdate": {
-          "description": "%markdown-preview-enhanced.aiTranslationAutoUpdate.description%",
+        "markdownPreviewRTL.aiTranslationAutoUpdate": {
+          "description": "%markdownPreviewRTL.aiTranslationAutoUpdate.description%",
           "default": false,
           "type": "boolean"
         }
@@ -1012,7 +1020,7 @@
     },
     "customEditors": [
       {
-        "viewType": "markdown-preview-enhanced",
+        "viewType": "markdownPreviewRTL",
         "displayName": "%customEditorPreviewDisplayName%",
         "selector": [
           {
@@ -1024,41 +1032,41 @@
     ],
     "keybindings": [
       {
-        "command": "markdown-preview-enhanced.openPreviewToTheSide",
+        "command": "markdownPreviewRTL.openPreviewToTheSide",
         "key": "ctrl+k v",
         "mac": "cmd+k v",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.openPreview",
+        "command": "markdownPreviewRTL.openPreview",
         "key": "ctrl+shift+v",
         "mac": "cmd+shift+v",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.openLockedPreviewToTheSide",
+        "command": "markdownPreviewRTL.openLockedPreviewToTheSide",
         "key": "ctrl+k shift+l",
         "mac": "cmd+k shift+l",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.togglePreviewLock",
+        "command": "markdownPreviewRTL.togglePreviewLock",
         "key": "ctrl+k ctrl+shift+l",
         "mac": "cmd+k cmd+shift+l",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.runAllCodeChunks",
+        "command": "markdownPreviewRTL.runAllCodeChunks",
         "key": "ctrl+shift+enter",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.runCodeChunk",
+        "command": "markdownPreviewRTL.runCodeChunk",
         "key": "shift+enter",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       },
       {
-        "command": "markdown-preview-enhanced.syncPreview",
+        "command": "markdownPreviewRTL.syncPreview",
         "key": "ctrl+shift+s",
         "when": "editorFocus && (resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/)"
       }
@@ -1066,143 +1074,143 @@
     "menus": {
       "explorer/context": [
         {
-          "command": "markdown-preview-enhanced.openPreviewInSidePanel",
+          "command": "markdownPreviewRTL.openPreviewInSidePanel",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || resourceLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
           "group": "navigation"
         },
         {
-          "command": "markdown-preview-enhanced.startCrossnoteServer",
+          "command": "markdownPreviewRTL.startCrossnoteServer",
           "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || resourceLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && !isWeb",
-          "group": "markdown-preview-enhanced"
+          "group": "markdownPreviewRTL"
         },
         {
-          "command": "markdown-preview-enhanced.stopCrossnoteServer",
-          "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || resourceLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && markdown-preview-enhanced.crossnoteServerRunning && !isWeb",
-          "group": "markdown-preview-enhanced"
+          "command": "markdownPreviewRTL.stopCrossnoteServer",
+          "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || resourceLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && markdownPreviewRTL.crossnoteServerRunning && !isWeb",
+          "group": "markdownPreviewRTL"
         }
       ],
       "editor/context": [
         {
-          "command": "markdown-preview-enhanced.openPreviewInSidePanel",
+          "command": "markdownPreviewRTL.openPreviewInSidePanel",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
-          "group": "markdown-preview-enhanced"
+          "group": "markdownPreviewRTL"
         },
         {
-          "command": "markdown-preview-enhanced.openPreviewToTheSide",
+          "command": "markdownPreviewRTL.openPreviewToTheSide",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
-          "group": "markdown-preview-enhanced"
+          "group": "markdownPreviewRTL"
         },
         {
-          "command": "markdown-preview-enhanced.openGraphView",
+          "command": "markdownPreviewRTL.openGraphView",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
-          "group": "markdown-preview-enhanced"
+          "group": "markdownPreviewRTL"
         },
         {
-          "command": "markdown-preview-enhanced.startCrossnoteServer",
+          "command": "markdownPreviewRTL.startCrossnoteServer",
           "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && !isWeb",
-          "group": "markdown-preview-enhanced"
+          "group": "markdownPreviewRTL"
         },
         {
-          "command": "markdown-preview-enhanced.stopCrossnoteServer",
-          "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && markdown-preview-enhanced.crossnoteServerRunning && !isWeb",
-          "group": "markdown-preview-enhanced"
+          "command": "markdownPreviewRTL.stopCrossnoteServer",
+          "when": "(resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/) && markdownPreviewRTL.crossnoteServerRunning && !isWeb",
+          "group": "markdownPreviewRTL"
         }
       ],
       "editor/title": [
         {
-          "command": "markdown-preview-enhanced.openPreviewToTheSide",
+          "command": "markdownPreviewRTL.openPreviewToTheSide",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
           "group": "navigation"
         },
         {
-          "command": "markdown-preview-enhanced.openPreviewInSidePanel",
+          "command": "markdownPreviewRTL.openPreviewInSidePanel",
           "when": "resourceExtname =~ /\\.(md|markdown|mdown|mkdn|mkd|rmd|qmd|mdx)$/ || editorLangId =~ /^(markdown|quarto|prompt|instructions|chatagent|skill)$/",
           "group": "navigation"
         }
       ],
       "view/title": [
         {
-          "command": "markdown-preview-enhanced.lockSidePanelPreview",
-          "when": "view =~ /^markdown-preview-enhanced\\.sidePanelView(Legacy)?$/ && !markdown-preview-enhanced.sidePanelLocked",
+          "command": "markdownPreviewRTL.lockSidePanelPreview",
+          "when": "view =~ /^markdownPreviewRTL\\.sidePanelView(Legacy)?$/ && !markdownPreviewRTL.sidePanelLocked",
           "group": "navigation@1"
         },
         {
-          "command": "markdown-preview-enhanced.unlockSidePanelPreview",
-          "when": "view =~ /^markdown-preview-enhanced\\.sidePanelView(Legacy)?$/ && markdown-preview-enhanced.sidePanelLocked",
+          "command": "markdownPreviewRTL.unlockSidePanelPreview",
+          "when": "view =~ /^markdownPreviewRTL\\.sidePanelView(Legacy)?$/ && markdownPreviewRTL.sidePanelLocked",
           "group": "navigation@1"
         },
         {
-          "command": "markdown-preview-enhanced.refreshSidePanelPreview",
-          "when": "view =~ /^markdown-preview-enhanced\\.sidePanelView(Legacy)?$/ && markdown-preview-enhanced.sidePanelHasSource",
+          "command": "markdownPreviewRTL.refreshSidePanelPreview",
+          "when": "view =~ /^markdownPreviewRTL\\.sidePanelView(Legacy)?$/ && markdownPreviewRTL.sidePanelHasSource",
           "group": "navigation@2"
         },
         {
-          "command": "markdown-preview-enhanced.openSidePanelSourceInEditor",
-          "when": "view =~ /^markdown-preview-enhanced\\.sidePanelView(Legacy)?$/ && markdown-preview-enhanced.sidePanelHasSource",
+          "command": "markdownPreviewRTL.openSidePanelSourceInEditor",
+          "when": "view =~ /^markdownPreviewRTL\\.sidePanelView(Legacy)?$/ && markdownPreviewRTL.sidePanelHasSource",
           "group": "navigation@3"
         },
         {
-          "command": "markdown-preview-enhanced.popOutSidePanelPreviewToEditor",
-          "when": "view =~ /^markdown-preview-enhanced\\.sidePanelView(Legacy)?$/ && markdown-preview-enhanced.sidePanelHasSource",
+          "command": "markdownPreviewRTL.popOutSidePanelPreviewToEditor",
+          "when": "view =~ /^markdownPreviewRTL\\.sidePanelView(Legacy)?$/ && markdownPreviewRTL.sidePanelHasSource",
           "group": "navigation@4"
         }
       ],
       "commandPalette": [
         {
-          "command": "markdown-preview-enhanced.lockSidePanelPreview",
+          "command": "markdownPreviewRTL.lockSidePanelPreview",
           "when": "false"
         },
         {
-          "command": "markdown-preview-enhanced.unlockSidePanelPreview",
+          "command": "markdownPreviewRTL.unlockSidePanelPreview",
           "when": "false"
         },
         {
-          "command": "markdown-preview-enhanced.refreshSidePanelPreview",
-          "when": "markdown-preview-enhanced.sidePanelHasSource"
+          "command": "markdownPreviewRTL.refreshSidePanelPreview",
+          "when": "markdownPreviewRTL.sidePanelHasSource"
         },
         {
-          "command": "markdown-preview-enhanced.openSidePanelSourceInEditor",
-          "when": "markdown-preview-enhanced.sidePanelHasSource"
+          "command": "markdownPreviewRTL.openSidePanelSourceInEditor",
+          "when": "markdownPreviewRTL.sidePanelHasSource"
         },
         {
-          "command": "markdown-preview-enhanced.popOutSidePanelPreviewToEditor",
-          "when": "markdown-preview-enhanced.sidePanelHasSource"
+          "command": "markdownPreviewRTL.popOutSidePanelPreviewToEditor",
+          "when": "markdownPreviewRTL.sidePanelHasSource"
         }
       ]
     },
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "markdown-preview-enhanced-side-panel-legacy",
-          "title": "%markdown-preview-enhanced.sidePanelContainer.title%",
+          "id": "markdownPreviewRTL-side-panel-legacy",
+          "title": "%markdownPreviewRTL.sidePanelContainer.title%",
           "icon": "media/side-panel-preview.svg",
-          "when": "markdown-preview-enhanced.doesNotSupportSecondarySidebar"
+          "when": "markdownPreviewRTL.doesNotSupportSecondarySidebar"
         }
       ],
       "secondarySidebar": [
         {
-          "id": "markdown-preview-enhanced-side-panel",
-          "title": "%markdown-preview-enhanced.sidePanelContainer.title%",
+          "id": "markdownPreviewRTL-side-panel",
+          "title": "%markdownPreviewRTL.sidePanelContainer.title%",
           "icon": "media/side-panel-preview.svg",
-          "when": "!markdown-preview-enhanced.doesNotSupportSecondarySidebar"
+          "when": "!markdownPreviewRTL.doesNotSupportSecondarySidebar"
         }
       ]
     },
     "views": {
-      "markdown-preview-enhanced-side-panel-legacy": [
+      "markdownPreviewRTL-side-panel-legacy": [
         {
           "type": "webview",
-          "id": "markdown-preview-enhanced.sidePanelViewLegacy",
-          "name": "%markdown-preview-enhanced.sidePanelView.name%",
-          "when": "markdown-preview-enhanced.doesNotSupportSecondarySidebar"
+          "id": "markdownPreviewRTL.sidePanelViewLegacy",
+          "name": "%markdownPreviewRTL.sidePanelView.name%",
+          "when": "markdownPreviewRTL.doesNotSupportSecondarySidebar"
         }
       ],
-      "markdown-preview-enhanced-side-panel": [
+      "markdownPreviewRTL-side-panel": [
         {
           "type": "webview",
-          "id": "markdown-preview-enhanced.sidePanelView",
-          "name": "%markdown-preview-enhanced.sidePanelView.name%",
-          "when": "!markdown-preview-enhanced.doesNotSupportSecondarySidebar"
+          "id": "markdownPreviewRTL.sidePanelView",
+          "name": "%markdownPreviewRTL.sidePanelView.name%",
+          "when": "!markdownPreviewRTL.doesNotSupportSecondarySidebar"
         }
       ]
     }
@@ -1215,8 +1223,8 @@
     "onLanguage:instructions",
     "onLanguage:chatagent",
     "onLanguage:skill",
-    "onView:markdown-preview-enhanced.sidePanelView",
-    "onView:markdown-preview-enhanced.sidePanelViewLegacy"
+    "onView:markdownPreviewRTL.sidePanelView",
+    "onView:markdownPreviewRTL.sidePanelViewLegacy"
   ],
   "husky": {
     "hooks": {

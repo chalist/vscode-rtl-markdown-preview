@@ -65,7 +65,7 @@ const previewsWithSelection = new Set<string>();
 
 // hide default vscode markdown preview buttons if necessary
 const hideDefaultVSCodeMarkdownPreviewButtons = vscode.workspace
-  .getConfiguration('markdown-preview-enhanced')
+  .getConfiguration('markdownPreviewRTL')
   .get<boolean>('hideDefaultVSCodeMarkdownPreviewButtons');
 if (hideDefaultVSCodeMarkdownPreviewButtons) {
   vscode.commands.executeCommand(
@@ -1178,7 +1178,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
           vscode.commands.executeCommand(
             'vscode.openWith',
             fileUri,
-            'markdown-preview-enhanced',
+            'markdownPreviewRTL',
             options,
           );
           */
@@ -1502,11 +1502,11 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration('markdown-preview-enhanced')) {
+      if (event.affectsConfiguration('markdownPreviewRTL')) {
         notebooksManager.updateAllNotebooksConfig();
         if (
           event.affectsConfiguration(
-            'markdown-preview-enhanced.automaticallyShowPreviewInSidePanel',
+            'markdownPreviewRTL.automaticallyShowPreviewInSidePanel',
           ) &&
           getMPEConfig<boolean>('automaticallyShowPreviewInSidePanel')
         ) {
@@ -1811,39 +1811,39 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openPreviewToTheSide',
+      'markdownPreviewRTL.openPreviewToTheSide',
       openPreviewToTheSide,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openPreview',
+      'markdownPreviewRTL.openPreview',
       openPreview,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openLockedPreviewToTheSide',
+      'markdownPreviewRTL.openLockedPreviewToTheSide',
       openLockedPreviewToTheSide,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.togglePreviewLock',
+      'markdownPreviewRTL.togglePreviewLock',
       togglePreviewLock,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openPreviewInSidePanel',
+      'markdownPreviewRTL.openPreviewInSidePanel',
       openPreviewInSidePanel,
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.toggleSidePanelPreviewLock',
+      'markdownPreviewRTL.toggleSidePanelPreviewLock',
       async () => {
         const locked = await sidePanelProvider.toggleLock();
         vscode.window.showInformationMessage(
@@ -1856,31 +1856,31 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.lockSidePanelPreview',
+      'markdownPreviewRTL.lockSidePanelPreview',
       async () => {
         await sidePanelProvider.setLocked(true);
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.unlockSidePanelPreview',
+      'markdownPreviewRTL.unlockSidePanelPreview',
       async () => {
         await sidePanelProvider.setLocked(false);
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.refreshSidePanelPreview',
+      'markdownPreviewRTL.refreshSidePanelPreview',
       async () => {
         await sidePanelProvider.refresh();
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openSidePanelSourceInEditor',
+      'markdownPreviewRTL.openSidePanelSourceInEditor',
       async () => {
         await sidePanelProvider.openSourceInEditor();
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.popOutSidePanelPreviewToEditor',
+      'markdownPreviewRTL.popOutSidePanelPreviewToEditor',
       async () => {
         await sidePanelProvider.popOutToEditorTab();
       },
@@ -1889,19 +1889,19 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.copyCurrentSourceRelativePath',
+      'markdownPreviewRTL.copyCurrentSourceRelativePath',
       copyCurrentSourceRelativePath,
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.copyCurrentSourcePath',
+      'markdownPreviewRTL.copyCurrentSourcePath',
       copyCurrentSourcePath,
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openCurrentSourceInEditor',
+      'markdownPreviewRTL.openCurrentSourceInEditor',
       openCurrentSourceInEditor,
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openCurrentSourceInEditorAndClosePreview',
+      'markdownPreviewRTL.openCurrentSourceInEditorAndClosePreview',
       openCurrentSourceInEditorAndClosePreview,
     ),
   );
@@ -1909,7 +1909,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
   if (getMPEConfig<boolean>('enableWikiLinkSyntax')) {
     context.subscriptions.push(
       vscode.commands.registerCommand(
-        'markdown-preview-enhanced.copyBlockReference',
+        'markdownPreviewRTL.copyBlockReference',
         copyBlockReference,
       ),
     );
@@ -2009,79 +2009,76 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.toggleScrollSync',
+      'markdownPreviewRTL.toggleScrollSync',
       toggleScrollSync,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.toggleLiveUpdate',
+      'markdownPreviewRTL.toggleLiveUpdate',
       toggleLiveUpdate,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.toggleBreakOnSingleNewLine',
+      'markdownPreviewRTL.toggleBreakOnSingleNewLine',
       toggleBreakOnSingleNewLine,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openImageHelper',
+      'markdownPreviewRTL.openImageHelper',
       openImageHelper,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.runAllCodeChunks',
+      'markdownPreviewRTL.runAllCodeChunks',
       runAllCodeChunksCommand,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.runCodeChunk',
+      'markdownPreviewRTL.runCodeChunk',
       runCodeChunkCommand,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.syncPreview',
+      'markdownPreviewRTL.syncPreview',
       syncPreview,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.insertNewSlide',
+      'markdownPreviewRTL.insertNewSlide',
       insertNewSlide,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.insertTable',
+      'markdownPreviewRTL.insertTable',
       insertTable,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.insertPagebreak',
+      'markdownPreviewRTL.insertPagebreak',
       insertPagebreak,
     ),
   );
 
   context.subscriptions.push(
-    vscode.commands.registerCommand(
-      'markdown-preview-enhanced.createTOC',
-      createTOC,
-    ),
+    vscode.commands.registerCommand('markdownPreviewRTL.createTOC', createTOC),
   );
 
   context.subscriptions.push(
@@ -2291,35 +2288,35 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.customizeCssInWorkspace',
+      'markdownPreviewRTL.customizeCssInWorkspace',
       customizeCSSInWorkspace,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openConfigScriptInWorkspace',
+      'markdownPreviewRTL.openConfigScriptInWorkspace',
       openConfigScriptInWorkspace,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.extendParserInWorkspace',
+      'markdownPreviewRTL.extendParserInWorkspace',
       extendParserInWorkspace,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.customizePreviewHtmlHeadInWorkspace',
+      'markdownPreviewRTL.customizePreviewHtmlHeadInWorkspace',
       customizePreviewHtmlHeadInWorkspace,
     ),
   );
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.setAiTranslationApiKey',
+      'markdownPreviewRTL.setAiTranslationApiKey',
       async () => {
         await promptAndStoreApiKey();
       },
@@ -2328,7 +2325,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.translateNow',
+      'markdownPreviewRTL.translateNow',
       async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
@@ -2344,7 +2341,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
       },
     ),
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.showOriginalTranslation',
+      'markdownPreviewRTL.showOriginalTranslation',
       async () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
@@ -2389,7 +2386,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider(
-      'markdown-preview-enhanced',
+      'markdownPreviewRTL',
       new PreviewCustomEditorProvider(context),
       customEditorProviderOptions,
     ),
@@ -2401,7 +2398,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      'markdown-preview-enhanced.openGraphView',
+      'markdownPreviewRTL.openGraphView',
       async () => {
         const activeUri = vscode.window.activeTextEditor?.document.uri;
         await GraphViewProvider.openGraphView(context, activeUri);

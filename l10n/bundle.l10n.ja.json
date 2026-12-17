@@ -28,7 +28,7 @@
   "MPE: failed to look up tag #{tag}: {message}": "MPE：タグ #{tag} の検索に失敗しました：{message}",
   "No notes mention #{tag}.": "#{tag} に言及しているノートはありません。",
   "Open a markdown file first.": "まず Markdown ファイルを開いてください。",
-  "AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI 翻訳が設定されていません：markdown-preview-enhanced.aiTranslationProvider と aiTranslationModel を設定し、\"MPE: Set AI Translation API Key\" コマンドで API キーを保存してください。",
+  "AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI 翻訳が設定されていません：markdownPreviewRTL.aiTranslationProvider と aiTranslationModel を設定し、\"MPE: Set AI Translation API Key\" コマンドで API キーを保存してください。",
   "Translation failed: {detail}": "翻訳に失敗しました：{detail}",
   "Not supported in MPE web extension.": "MPE Web 拡張機能ではサポートされていません。",
   "File {name} was created at path: {path}": "ファイル {name} が次のパスに作成されました：{path}",
@@ -66,6 +66,6 @@
   "Side Panel preview is unlocked and will follow the active editor.": "サイドパネルプレビューのロックが解除され、アクティブなエディターに追従します。",
   "No Markdown preview open": "開いている Markdown プレビューはありません",
   "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "ここに表示するには Markdown ドキュメントを開くか「サイドパネルでプレビューを開く」を実行してください。",
-  "Markdown Preview + RTL: the setting \"markdown-preview-enhanced.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: 設定 \"markdown-preview-enhanced.additionalLinkSchemes\" が拒否されました（{list}）。そのため、追加のリンクスキームは何も許可されていません。コロンを含まないスキーマ名（例: \"zotero\"）を指定してください。\"javascript\"、\"file\" などの予約済みのスキーマは許可できません。",
+  "Markdown Preview + RTL: the setting \"markdownPreviewRTL.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: 設定 \"markdownPreviewRTL.additionalLinkSchemes\" が拒否されました（{list}）。そのため、追加のリンクスキームは何も許可されていません。コロンを含まないスキーマ名（例: \"zotero\"）を指定してください。\"javascript\"、\"file\" などの予約済みのスキーマは許可できません。",
   "Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme \"{scheme}\"?": "Markdown Preview + RTL: リンク {href} を開いたアプリケーションがありません。スキーマ \"{scheme}\" に登録されたアプリケーションはありますか？"
 }

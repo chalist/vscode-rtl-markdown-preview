@@ -2,7 +2,7 @@
 
 /**
  * `workbench.editorAssociations` sync for `previewMode`. Outside "Previews
- * Only" the extension used to delete every `"*.md": "markdown-preview-enhanced"`
+ * Only" the extension used to delete every `"*.md": "markdownPreviewRTL"`
  * entry on activation, including ones the user added by hand, so a manual
  * association vanished on every VS Code restart (vscode-mpe#2429). Only the
  * patterns the extension wrote itself may be removed.
@@ -42,7 +42,7 @@ suite('editor associations', function () {
     return compute;
   }
 
-  const MPE = 'markdown-preview-enhanced';
+  const MPE = 'markdownPreviewRTL';
 
   test('keeps a user-added association outside Previews Only', async function () {
     const computeEditorAssociations = await load();

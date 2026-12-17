@@ -28,7 +28,7 @@
   "MPE: failed to look up tag #{tag}: {message}": "MPE: tag #{tag} opzoeken mislukt: {message}",
   "No notes mention #{tag}.": "Geen enkele notitie noemt #{tag}.",
   "Open a markdown file first.": "Open eerst een Markdown-bestand.",
-  "AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI-vertaling is niet geconfigureerd: stel markdown-preview-enhanced.aiTranslationProvider en aiTranslationModel in en sla een API-sleutel op met de opdracht \"MPE: Set AI Translation API Key\".",
+  "AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the \"MPE: Set AI Translation API Key\" command.": "AI-vertaling is niet geconfigureerd: stel markdownPreviewRTL.aiTranslationProvider en aiTranslationModel in en sla een API-sleutel op met de opdracht \"MPE: Set AI Translation API Key\".",
   "Translation failed: {detail}": "Vertaling mislukt: {detail}",
   "Not supported in MPE web extension.": "Niet ondersteund in de MPE-webextensie.",
   "File {name} was created at path: {path}": "Bestand {name} is aangemaakt op pad: {path}",
@@ -66,6 +66,6 @@
   "Side Panel preview is unlocked and will follow the active editor.": "Het zijpaneelvoorbeeld is ontgrendeld en volgt de actieve editor.",
   "No Markdown preview open": "Geen Markdown-voorbeeld geopend",
   "Open a Markdown document or run \"Open Preview in Side Panel\" to view it here.": "Open een Markdown-document of voer \"Voorbeeld openen in zijpaneel\" uit om het hier te bekijken.",
-  "Markdown Preview + RTL: the setting \"markdown-preview-enhanced.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: de instelling \"markdown-preview-enhanced.additionalLinkSchemes\" is geweigerd ({list}), er is dus geen aanvullend linkschema goedgekeurd. Het neemt schemanamen zonder de dubbele punt, zoals \"zotero\"; \"javascript\", \"file\" en de andere gereserveerde schema's kunnen niet worden goedgekeurd.",
+  "Markdown Preview + RTL: the setting \"markdownPreviewRTL.additionalLinkSchemes\" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as \"zotero\"; \"javascript\", \"file\" and the other reserved schemes cannot be approved.": "Markdown Preview + RTL: de instelling \"markdownPreviewRTL.additionalLinkSchemes\" is geweigerd ({list}), er is dus geen aanvullend linkschema goedgekeurd. Het neemt schemanamen zonder de dubbele punt, zoals \"zotero\"; \"javascript\", \"file\" en de andere gereserveerde schema's kunnen niet worden goedgekeurd.",
   "Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme \"{scheme}\"?": "Markdown Preview + RTL: geen enkele applicatie heeft de koppeling {href} geopend. Is er een applicatie geregistreerd voor het schema \"{scheme}\"?"
 }

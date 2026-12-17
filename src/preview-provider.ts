@@ -1116,7 +1116,7 @@ export class PreviewProvider {
         }
       } else {
         previewPanel = vscode.window.createWebviewPanel(
-          'markdown-preview-enhanced',
+          'markdownPreviewRTL',
           this.getPreviewTabTitle(sourceUri),
           viewOptions,
           {
@@ -1641,7 +1641,7 @@ export class PreviewProvider {
       // (review on #2353).
       void vscode.window.showErrorMessage(
         vscode.l10n.t(
-          'AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the "MPE: Set AI Translation API Key" command.',
+          'AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the "MPE: Set AI Translation API Key" command.',
         ),
       );
       return;
@@ -2415,7 +2415,7 @@ export class PreviewProvider {
   }
 
   public async openImageHelper(sourceUri: Uri) {
-    if (sourceUri.scheme === 'markdown-preview-enhanced') {
+    if (sourceUri.scheme === 'markdown-preview-rtl') {
       return vscode.window.showWarningMessage(
         vscode.l10n.t('Please focus a markdown file.'),
       );
@@ -2432,19 +2432,19 @@ export class PreviewProvider {
 }
 
 export function getPreviewUri(uri: vscode.Uri) {
-  if (uri.scheme === 'markdown-preview-enhanced') {
+  if (uri.scheme === 'markdown-preview-rtl') {
     return uri;
   }
 
   let previewUri: Uri;
   if (getPreviewMode() === PreviewMode.SinglePreview) {
     previewUri = uri.with({
-      scheme: 'markdown-preview-enhanced',
+      scheme: 'markdown-preview-rtl',
       path: 'single-preview.rendered',
     });
   } else {
     previewUri = uri.with({
-      scheme: 'markdown-preview-enhanced',
+      scheme: 'markdown-preview-rtl',
       path: uri.path + '.rendered',
       query: uri.toString(),
     });

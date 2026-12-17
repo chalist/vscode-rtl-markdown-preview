@@ -77,6 +77,9 @@ suite('preview appearance', function () {
     assert.ok(css.includes('font-family: Vazirmatn, Tahoma, sans-serif;'));
     assert.ok(css.includes('.crossnote.markdown-preview :is(h1, h2, h3'));
     assert.ok(
+      css.includes('.preview-container.show-sidebar-toc .md-sidebar-toc *'),
+    );
+    assert.ok(
       css.includes('.crossnote.markdown-preview :is(pre, code, kbd, samp)'),
     );
     assert.ok(css.includes('ui-monospace'));

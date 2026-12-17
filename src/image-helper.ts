@@ -26,7 +26,7 @@ export function pasteImageFile(sourceUri: string, imageFilePath: string) {
 
   const imageFolderPath =
     vscode.workspace
-      .getConfiguration('markdown-preview-enhanced')
+      .getConfiguration('markdownPreviewRTL')
       .get<string>('imageFolderPath') ?? '';
   let imageFileName = path.basename(imageFilePath);
   const projectDirectoryPath = getWorkspaceFolderUri(uri).fsPath;

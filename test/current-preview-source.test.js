@@ -138,7 +138,7 @@ suite('current-preview-source', function () {
 
   test('recognizes the exact MPE preview tab view type', function () {
     assert.strictEqual(
-      isMpePreviewTabInput({ viewType: 'markdown-preview-enhanced' }),
+      isMpePreviewTabInput({ viewType: 'markdownPreviewRTL' }),
       true,
     );
   });
@@ -146,7 +146,7 @@ suite('current-preview-source', function () {
   test('recognizes a preview opened as a webview panel', function () {
     assert.strictEqual(
       isMpePreviewTabInput({
-        viewType: 'mainThreadWebview-markdown-preview-enhanced',
+        viewType: 'mainThreadWebview-markdownPreviewRTL',
       }),
       true,
     );
