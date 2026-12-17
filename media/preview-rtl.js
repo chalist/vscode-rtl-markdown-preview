@@ -21,6 +21,24 @@
   var currentDirection = 'ltr';
   var topbarObserver = null;
   var syncScheduled = false;
+  var buttonHovered = false;
+  var resizingToc = false;
+  var mirroredMoves = new WeakSet();
+
+  function previewElement() {
+    return (
+      document.querySelector(
+        '.crossnote.markdown-preview[data-for="preview"]',
+      ) || document.querySelector('.crossnote.markdown-preview:not(.fixed)')
+    );
+  }
+
+  // crossnote shows the top bar while the pointer is over this container
+  // (its onMouseOver / onMouseOut).
+  function hoverContainer() {
+    var topbar = document.querySelector('.topbar');
+    return topbar ? topbar.parentElement : null;
+  }
 
   function readSourceUri() {
     try {
@@ -83,7 +101,7 @@
     if (document.body) {
       document.body.setAttribute('dir', value);
     }
-    var preview = document.querySelector('.crossnote.markdown-preview');
+    var preview = previewElement();
     if (preview && preview.getAttribute('dir') !== value) {
       preview.setAttribute('dir', value);
     }
@@ -149,7 +167,7 @@
     if (!button) {
       return;
     }
-    var hidden = topbarHidden();
+    var hidden = topbarHidden() && !buttonHovered;
     button.style.display = hidden ? 'none' : 'flex';
     if (!hidden) {
       positionButton(button);
@@ -165,7 +183,7 @@
       syncScheduled = false;
       watchTopbar();
       syncButton();
-      var preview = document.querySelector('.crossnote.markdown-preview');
+      var preview = previewElement();
       if (preview && preview.getAttribute('dir') !== currentDirection) {
         preview.setAttribute('dir', currentDirection);
       }
@@ -203,12 +221,84 @@
       event.stopPropagation();
       toggle();
     });
+    // The button is outside crossnote's hover container, so entering it
+    // would hide the top bar (and the button with it). Tell the container
+    // the pointer is still over the preview, and that it left when it did.
+    button.addEventListener('mouseenter', function () {
+      buttonHovered = true;
+      var container = hoverContainer();
+      if (container) {
+        container.dispatchEvent(
+          new MouseEvent('mouseover', { bubbles: true, cancelable: true }),
+        );
+      }
+      syncButton();
+    });
+    button.addEventListener('mouseleave', function (event) {
+      buttonHovered = false;
+      var container = hoverContainer();
+      var to = event.relatedTarget;
+      if (container && !(to instanceof Node && container.contains(to))) {
+        container.dispatchEvent(
+          new MouseEvent('mouseout', {
+            bubbles: true,
+            cancelable: true,
+            relatedTarget: to instanceof EventTarget ? to : null,
+          }),
+        );
+      }
+      scheduleSync();
+    });
     document.body.appendChild(button);
     applyDirection(currentDirection);
     syncButton();
   }
 
+  // In RTL the table of contents sits on the left, but crossnote sizes it
+  // from the right edge (innerWidth - clientX). While its resize handle is
+  // dragged, the pointer position is mirrored so the drag follows the mouse.
+  function watchTocResize() {
+    window.addEventListener(
+      'mousedown',
+      function (event) {
+        var target = event.target;
+        resizingToc =
+          currentDirection === 'rtl' &&
+          target instanceof Element &&
+          !!target.closest('.md-sidebar-toc-resize-handle');
+      },
+      true,
+    );
+    window.addEventListener(
+      'mouseup',
+      function () {
+        resizingToc = false;
+      },
+      true,
+    );
+    window.addEventListener(
+      'mousemove',
+      function (event) {
+        if (!resizingToc || mirroredMoves.has(event)) {
+          return;
+        }
+        event.stopImmediatePropagation();
+        var mirrored = new MouseEvent('mousemove', {
+          bubbles: true,
+          cancelable: true,
+          clientX: window.innerWidth - event.clientX,
+          clientY: event.clientY,
+          buttons: event.buttons,
+        });
+        mirroredMoves.add(mirrored);
+        document.dispatchEvent(mirrored);
+      },
+      true,
+    );
+  }
+
   function start() {
+    watchTocResize();
     var initial = hostDirection() || readStored() || 'ltr';
     applyDirection(initial);
     writeStored(initial);

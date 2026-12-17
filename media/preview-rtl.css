@@ -37,6 +37,110 @@
   );
 }
 
+/* Sidebar table of contents: crossnote pins it to the right and narrows the
+   preview to the rest of the width. In RTL it moves to the left and the
+   preview keeps the remaining width on the right. */
+html[dir='rtl'] .preview-container.show-sidebar-toc .md-sidebar-toc {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid rgba(150, 150, 150, 0.2);
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .crossnote.markdown-preview:not(.fixed) {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .crossnote.markdown-preview.fixed.left-0 {
+  left: auto;
+  right: 0;
+}
+
+html[dir='rtl'] .preview-container.show-sidebar-toc .md-sidebar-toc a {
+  padding: 3px 12px 3px 16px;
+  border-left: 0;
+  border-right: 2px solid transparent;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper.highlighted
+  > :is(a, .md-toc-link) {
+  border-right-color: currentColor;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  ol.md-toc-ol {
+  padding-left: 0;
+  padding-right: 1.6em;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level] {
+  margin-left: 0;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='0'] {
+  margin-right: 12px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='1'] {
+  margin-right: 28px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='2'] {
+  margin-right: 44px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='3'] {
+  margin-right: 60px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='4'] {
+  margin-right: 76px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='5'] {
+  margin-right: 92px;
+}
+
 html[dir='rtl'] .crossnote.markdown-preview :is(ul, ol) {
   padding-left: 0;
   padding-right: 2em;
