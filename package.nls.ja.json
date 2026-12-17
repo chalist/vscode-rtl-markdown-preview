@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown Preview Enhanced",
+  "displayName": "Markdown Preview + RTL",
   "description": "Markdown プレビューを強化する拡張機能",
-  "customEditorPreviewDisplayName": "Markdown Preview Enhanced",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:グラフビューを開く",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:プレビューを横に開く",
   "markdown-preview-enhanced.openPreview.title": "MPE:プレビューを開く",

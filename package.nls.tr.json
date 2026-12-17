@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown Preview Enhanced",
+  "displayName": "Markdown Preview + RTL",
   "description": "Gelişmiş Markdown önizleme eklentisi",
-  "customEditorPreviewDisplayName": "Markdown Preview Enhanced",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:Grafik görünümünü aç",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:Önizlemeyi yanda aç",
   "markdown-preview-enhanced.openPreview.title": "MPE:Önizlemeyi aç",

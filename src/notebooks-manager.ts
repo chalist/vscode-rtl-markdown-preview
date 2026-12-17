@@ -212,7 +212,7 @@ class NotebooksManager {
     this.refusedLinkSchemesWarned.add(list);
     void vscode.window.showWarningMessage(
       vscode.l10n.t(
-        'Markdown Preview Enhanced: the setting "markdown-preview-enhanced.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.',
+        'Markdown Preview + RTL: the setting "markdown-preview-enhanced.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.',
         { list },
       ),
     );
@@ -270,11 +270,11 @@ class NotebooksManager {
     const message =
       reason === 'filesystem-root'
         ? vscode.l10n.t(
-            'Markdown Preview Enhanced: the notebook root "{root}" is a filesystem root, so notes are not indexed (wikilinks, backlinks, tags and the graph view will find nothing). Open a specific folder as your workspace to enable note indexing.',
+            'Markdown Preview + RTL: the notebook root "{root}" is a filesystem root, so notes are not indexed (wikilinks, backlinks, tags and the graph view will find nothing). Open a specific folder as your workspace to enable note indexing.',
             { root: workspaceFolderUri.fsPath },
           )
         : vscode.l10n.t(
-            'Markdown Preview Enhanced: the notebook root "{root}" is the home directory, so notes are not indexed (wikilinks, backlinks, tags and the graph view will find nothing). Open a specific folder as your workspace to enable note indexing.',
+            'Markdown Preview + RTL: the notebook root "{root}" is the home directory, so notes are not indexed (wikilinks, backlinks, tags and the graph view will find nothing). Open a specific folder as your workspace to enable note indexing.',
             { root: workspaceFolderUri.fsPath },
           );
     void vscode.window

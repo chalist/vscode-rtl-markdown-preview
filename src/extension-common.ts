@@ -82,7 +82,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
     await notebooksManager.updateWorkbenchEditorAssociationsBasedOnPreviewMode();
   } catch (error) {
     console.warn(
-      '[Markdown Preview Enhanced] Could not update editor associations (may be expected in web context):',
+      '[Markdown Preview + RTL] Could not update editor associations (may be expected in web context):',
       error,
     );
   }
@@ -373,7 +373,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
     if (!sourceUri) {
       vscode.window.showWarningMessage(
         vscode.l10n.t(
-          'Focus the Markdown Preview Enhanced preview whose source you want to use, then run this command again.',
+          'Focus the Markdown Preview + RTL preview whose source you want to use, then run this command again.',
         ),
       );
       return undefined;
@@ -429,7 +429,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
       if (!activeTab || !isMpePreviewTabInput(activeTab.input)) {
         vscode.window.showWarningMessage(
           vscode.l10n.t(
-            'The focused tab is not a Markdown Preview Enhanced preview, so there is no preview to close.',
+            'The focused tab is not a Markdown Preview + RTL preview, so there is no preview to close.',
           ),
         );
         return;
@@ -1046,7 +1046,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
         if (!opened) {
           void vscode.window.showWarningMessage(
             vscode.l10n.t(
-              'Markdown Preview Enhanced: no application opened the link {href}. Is an application registered for the scheme "{scheme}"?',
+              'Markdown Preview + RTL: no application opened the link {href}. Is an application registered for the scheme "{scheme}"?',
               { href, scheme: hrefScheme },
             ),
           );

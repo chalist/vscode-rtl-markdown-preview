@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown Preview Enhanced",
+  "displayName": "Markdown Preview + RTL",
   "description": "Markdown 미리보기를 향상시키는 확장 기능",
-  "customEditorPreviewDisplayName": "Markdown Preview Enhanced",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:그래프 뷰 열기",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:미리보기를 옆에 열기",
   "markdown-preview-enhanced.openPreview.title": "MPE:미리보기 열기",

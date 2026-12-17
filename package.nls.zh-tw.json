@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown 增強預覽",
+  "displayName": "Markdown Preview + RTL",
   "description": "這款插件意在讓您擁有流暢的 Markdown 寫作體驗",
-  "customEditorPreviewDisplayName": "Markdown 增強預覽",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:開啟圖形視圖",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:開啟側邊預覽",
   "markdown-preview-enhanced.openPreview.title": "MPE:開啟預覽",

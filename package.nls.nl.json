@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown Preview Enhanced",
+  "displayName": "Markdown Preview + RTL",
   "description": "Extensie voor verbeterde Markdown-weergave",
-  "customEditorPreviewDisplayName": "Markdown Preview Enhanced",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:Grafiekweergave openen",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:Voorbeeld naast openen",
   "markdown-preview-enhanced.openPreview.title": "MPE:Voorbeeld openen",

@@ -205,7 +205,7 @@ suite('link schemes', function () {
 
   suite('notebooks manager', () => {
     const REFUSED =
-      'Markdown Preview Enhanced: the setting "markdown-preview-enhanced.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.';
+      'Markdown Preview + RTL: the setting "markdown-preview-enhanced.additionalLinkSchemes" was refused ({list}), so no additional link scheme is approved. It takes scheme names without the colon, such as "zotero"; "javascript", "file" and the other reserved schemes cannot be approved.';
 
     test('hands crossnote the setting as a policy, and no policy when there is none', async () => {
       const manager = managerOf('/ws');
@@ -374,7 +374,7 @@ suite('link schemes', function () {
 
       assert.deepStrictEqual(opened(), ['zotero://select/items/ABC']);
       assert.deepStrictEqual(recorder.warnings, [
-        'Markdown Preview Enhanced: no application opened the link zotero://select/items/ABC. Is an application registered for the scheme "zotero"?',
+        'Markdown Preview + RTL: no application opened the link zotero://select/items/ABC. Is an application registered for the scheme "zotero"?',
       ]);
     });
   });

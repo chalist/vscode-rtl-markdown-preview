@@ -1,4 +1,4 @@
-// Lightbox: click-to-enlarge image preview for Markdown Preview Enhanced
+// Lightbox: click-to-enlarge image preview for Markdown Preview + RTL
 (function () {
   'use strict';
 

@@ -1,7 +1,7 @@
 {
-  "displayName": "Markdown Preview Enhanced",
+  "displayName": "Markdown Preview + RTL",
   "description": "Extension pour améliorer l'aperçu Markdown",
-  "customEditorPreviewDisplayName": "Markdown Preview Enhanced",
+  "customEditorPreviewDisplayName": "Markdown Preview + RTL",
   "markdown-preview-enhanced.openGraphView.title": "MPE:Ouvrir la vue graphique",
   "markdown-preview-enhanced.openPreviewToTheSide.title": "MPE:Ouvrir l'aperçu sur le côté",
   "markdown-preview-enhanced.openPreview.title": "MPE:Ouvrir l'aperçu",

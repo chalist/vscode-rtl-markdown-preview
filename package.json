@@ -281,7 +281,7 @@
     ],
     "configuration": {
       "type": "object",
-      "title": "Markdown Preview Enhanced",
+      "title": "Markdown Preview + RTL",
       "properties": {
         "markdown-preview-enhanced.crossnoteServePort": {
           "description": "%markdown-preview-enhanced.crossnoteServePort.description%",

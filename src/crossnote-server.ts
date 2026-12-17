@@ -82,7 +82,7 @@ export async function startCrossnoteServer(
   if (!fs.existsSync(cliBundlePath)) {
     vscode.window.showErrorMessage(
       vscode.l10n.t(
-        'This version of Markdown Preview Enhanced was built without the crossnote serve CLI; please update the extension.',
+        'This version of Markdown Preview + RTL was built without the crossnote serve CLI; please update the extension.',
       ),
     );
     return;

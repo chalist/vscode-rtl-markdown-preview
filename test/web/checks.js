@@ -462,7 +462,7 @@ module.exports = async function runChecks(workbench, { check, note, shot }) {
     20000,
   );
   note('the editor', editor);
-  await command('Markdown Preview Enhanced: Open Preview to the Side');
+  await command('Markdown Preview + RTL: Open Preview to the Side');
   // An extension that cannot be activated on the web leaves no preview: the
   // command fails with a dialog.
   let frame = null;
@@ -564,7 +564,7 @@ module.exports = async function runChecks(workbench, { check, note, shot }) {
     },
   );
   await focusEditorTab('fixture.md');
-  await command('Markdown Preview Enhanced: Sync Preview');
+  await command('Markdown Preview + RTL: Sync Preview');
   const afterSync = await until(
     () => blockTop(frame, 100),
     (top) => top !== null && top >= -2 && top < content.innerHeight,
@@ -594,7 +594,7 @@ module.exports = async function runChecks(workbench, { check, note, shot }) {
   // The page takes the note as its base, a local image is loaded, and a click
   // on a relative link opens the other note.
   await openFile('links.md');
-  await command('Markdown Preview Enhanced: Open Preview to the Side');
+  await command('Markdown Preview + RTL: Open Preview to the Side');
   frame = await waitPreview(
     () => !!document.querySelector('[data-for="preview"] img'),
     undefined,
@@ -671,7 +671,7 @@ module.exports = async function runChecks(workbench, { check, note, shot }) {
   // ---- 6. a presentation ---------------------------------------------------
   // The panel is the same; its page is written again.
   await openFile('deck.md');
-  await command('Markdown Preview Enhanced: Open Preview to the Side');
+  await command('Markdown Preview + RTL: Open Preview to the Side');
   frame = await until(
     async () => {
       const f = await previewFrame();
