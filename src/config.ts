@@ -41,6 +41,7 @@ type VSCodeMPEConfigKey =
   | 'liveUpdate'
   | 'liveUpdateDebounceMs'
   | 'previewColorScheme'
+  | 'previewFontFamily'
   | 'previewMode'
   | 'showPreviewTabTitlePrefix'
   | 'qiniuAccessKey'
