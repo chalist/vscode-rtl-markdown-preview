@@ -2162,7 +2162,15 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.commands.registerCommand(
       '_crossnote.exportStandaloneWiki',
-      (uri: string) => buildAndSaveWiki(context, vscode.Uri.parse(uri)),
+      async (uri: string) => {
+        const parsedUri = vscode.Uri.parse(uri);
+        const previewProvider = await getPreviewContentProvider(parsedUri);
+        return buildAndSaveWiki(
+          context,
+          parsedUri,
+          previewProvider.getPreviewDirection(parsedUri),
+        );
+      },
     ),
   );
 

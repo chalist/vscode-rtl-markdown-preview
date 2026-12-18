@@ -10,7 +10,16 @@ import {
   setBlockTranslation,
 } from './ai-translation-cache';
 import { getMPEConfig } from './config';
-import { PreviewDirection, previewFontFamilyCss } from './preview-appearance';
+import {
+  applyDirectionAttributesToHtmlFile,
+  buildEmbeddedFontFacesCss,
+} from './export-font-embedder';
+import {
+  applyExportAppearanceHtml,
+  buildExportAppearanceStyles,
+  PreviewDirection,
+  previewFontFamilyCss,
+} from './preview-appearance';
 import {
   PreviewSourceState,
   resolveActivePreviewSource,
@@ -325,6 +334,12 @@ export class PreviewProvider {
    * A refresh rebuilds the webview HTML; the choice is written back into it.
    */
   private readonly previewDirections = new Map<string, PreviewDirection>();
+
+  /**
+   * Engines already wrapped so their export paths receive RTL and embedded
+   * custom fonts. Keyed by engine instance so wrapping is idempotent.
+   */
+  private readonly patchedExportEngines = new WeakSet<object>();
 
   /**
    * Per-sourceUri promise chain that serializes streaming preview refreshes
@@ -816,7 +831,84 @@ export class PreviewProvider {
     sourceUri: Uri,
   ): ReturnType<Notebook['getNoteMarkdownEngine']> | null {
     this.getNotebooksManager().syncTrust();
-    return this.notebook?.getNoteMarkdownEngine(sourceUri.fsPath) ?? null;
+    const engine =
+      this.notebook?.getNoteMarkdownEngine(sourceUri.fsPath) ?? null;
+    if (engine) {
+      this.ensureExportAppearanceHook(engine, sourceUri);
+    }
+    return engine;
+  }
+
+  /**
+   * Wrap a note engine's export hooks once so HTML, Chrome PDF/image, Prince
+   * PDF, Open in Browser, export-on-save, and eBook exports all reflect the
+   * note's active RTL mode and embed the configured `previewFontFamily`.
+   */
+  private ensureExportAppearanceHook(
+    engine: ReturnType<Notebook['getNoteMarkdownEngine']>,
+    sourceUri: Uri,
+  ): void {
+    if (this.patchedExportEngines.has(engine)) {
+      return;
+    }
+    this.patchedExportEngines.add(engine);
+
+    if (typeof engine.generateHTMLTemplateForExport === 'function') {
+      const originalGenerate =
+        engine.generateHTMLTemplateForExport.bind(engine);
+      engine.generateHTMLTemplateForExport = async (
+        html,
+        yamlConfig,
+        options,
+      ) => {
+        const rendered = await originalGenerate(html, yamlConfig, options);
+        const direction = this.previewDirections.get(sourceUri.toString());
+        const fontFamily = getMPEConfig<string>('previewFontFamily') ?? '';
+        const embeddedFontFacesCss =
+          await buildEmbeddedFontFacesCss(fontFamily);
+        return applyExportAppearanceHtml(rendered, {
+          direction,
+          fontFamily,
+          embeddedFontFacesCss,
+        });
+      };
+    }
+
+    if (typeof engine.eBookExport === 'function') {
+      const originalEBookExport = engine.eBookExport.bind(engine);
+      engine.eBookExport = async (options) => {
+        const direction = this.previewDirections.get(sourceUri.toString());
+        const fontFamily = getMPEConfig<string>('previewFontFamily') ?? '';
+        const embeddedFontFacesCss =
+          await buildEmbeddedFontFacesCss(fontFamily);
+        const extraStyles = buildExportAppearanceStyles({
+          direction,
+          fontFamily,
+          embeddedFontFacesCss,
+          forceRootRtl: true,
+        });
+        const notebookConfig = this.notebook?.config;
+        if (!extraStyles || !notebookConfig) {
+          return originalEBookExport(options);
+        }
+        const previousHeader = notebookConfig.includeInHeader ?? '';
+        notebookConfig.includeInHeader = previousHeader
+          ? `${previousHeader}\n${extraStyles}`
+          : extraStyles;
+        try {
+          const dest = await originalEBookExport(options);
+          if (
+            typeof dest === 'string' &&
+            dest.toLowerCase().endsWith('.html')
+          ) {
+            await applyDirectionAttributesToHtmlFile(dest, direction);
+          }
+          return dest;
+        } finally {
+          notebookConfig.includeInHeader = previousHeader;
+        }
+      };
+    }
   }
 
   private buildLocalResourceRoots(sourceUri: vscode.Uri): vscode.Uri[] {
@@ -848,6 +940,12 @@ export class PreviewProvider {
     direction: PreviewDirection,
   ): void {
     this.previewDirections.set(sourceUri.toString(), direction);
+  }
+
+  public getPreviewDirection(
+    sourceUri: vscode.Uri,
+  ): PreviewDirection | undefined {
+    return this.previewDirections.get(sourceUri.toString());
   }
 
   /**
