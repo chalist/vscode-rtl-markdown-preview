@@ -1339,7 +1339,7 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
 
   async function openChangelog() {
     const url =
-      'https://github.com/shd101wyy/vscode-markdown-preview-enhanced/releases';
+      'https://github.com/chalist/vscode-rtl-markdown-preview/releases';
     return vscode.commands.executeCommand('vscode.open', vscode.Uri.parse(url));
   }
 
@@ -1354,13 +1354,12 @@ export async function initExtensionCommon(context: vscode.ExtensionContext) {
   }
 
   async function openIssues() {
-    const url =
-      'https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues';
+    const url = 'https://github.com/chalist/vscode-rtl-markdown-preview/issues';
     vscode.commands.executeCommand('vscode.open', vscode.Uri.parse(url));
   }
 
   async function openSponsors() {
-    const url = 'https://github.com/sponsors/shd101wyy/';
+    const url = 'https://buymeacoffee.com/chalist1';
     vscode.commands.executeCommand('vscode.open', vscode.Uri.parse(url));
   }
 

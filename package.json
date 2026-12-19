@@ -1,7 +1,7 @@
 {
   "name": "markdown-preview-rtl",
   "displayName": "%displayName%",
-  "version": "0.8.42",
+  "version": "0.9.0",
   "description": "%description%",
   "categories": [
     "Other"
@@ -1281,5 +1281,8 @@
       "less": "4.2.2"
     }
   },
-  "icon": "media/mpe.png"
+  "icon": "media/mpe.png",
+  "sponsor": {
+    "url": "https://buymeacoffee.com/chalist1"
+  }
 }
