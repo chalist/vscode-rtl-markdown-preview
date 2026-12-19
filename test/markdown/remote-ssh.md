@@ -6,7 +6,7 @@ via **Remote SSH** from a Windows client to a Linux host ([#2224](https://github
 ## Steps to reproduce
 
 1. Open this workspace on a **Linux remote** via VS Code Remote SSH from a **Windows** client
-2. Open this file and trigger **Markdown Preview Enhanced: Open Preview to the Side**
+2. Open this file and trigger **Markdown Preview + RTL: Open Preview to the Side**
 3. Verify the preview renders without errors
 
 ## Expected behavior

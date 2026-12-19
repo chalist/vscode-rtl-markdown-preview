@@ -1,6 +1,14 @@
-<h1 align="center"> Markdown Preview Enhanced </h1>
+![intro](./media/mpe.png)
 
-![intro](https://user-images.githubusercontent.com/1908863/28495106-30b3b15e-6f09-11e7-8eb6-ca4ca001ab15.png)
+<h1 align="center"> Markdown Preview + RTL </h1>
+
+> **This extension is a clone of [markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced) with right-to-left (RTL) support added.** It adds an `RTL` toggle to the preview toolbar (code blocks stay left-to-right, and the sidebar table of contents moves to the left) and the `markdownPreviewRTL.previewFontFamily` setting for a custom preview font such as `Vazirmatn, Tahoma, sans-serif`. Everything else is the work of the markdown-preview-enhanced project and its contributors.
+>
+> <div dir="rtl">این افزونه از افزونه‌ی <a href="https://github.com/shd101wyy/vscode-markdown-preview-enhanced">markdown-preview-enhanced</a> کلون شده و قابلیت راست‌به‌چپ (RTL) به آن اضافه شده است: دکمه‌ی RTL در نوار پیش‌نمایش و تنظیم فونت دلخواه برای پیش‌نمایش.</div>
+>
+> Maintained by Chalist ([mohammad.molana@gmail.com](mailto:mohammad.molana@gmail.com)) · [Repository](https://github.com/chalist/vscode-rtl-markdown-preview) · [Issues](https://github.com/chalist/vscode-rtl-markdown-preview/issues)
+
+![intro](./media/screenshot.jpg)
 
 <div align="center">
 
@@ -10,24 +18,19 @@
 
 <div align="center">
 
-[VS Code](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced) · [VS Code for the Web](https://vscode.dev)
+[VS Code](https://marketplace.visualstudio.com/items?itemName=Chalist.markdown-preview-rtl) · [VS Code for the Web](https://vscode.dev) · [Original extension (markdown-preview-enhanced)](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced)
 
 </div>
 
 ## Supporting this project
 
-Markdown Preview Enhanced is an open source project released under the [University of Illinois/NCSA Open Source License](LICENSE.md). Its ongoing development is made possible thanks to the support by these awesome [backers](https://shd101wyy.github.io/markdown-preview-enhanced/#/backers). You can help make this project better by [supporting us on GitHub Sponsors](https://github.com/sponsors/shd101wyy), [PayPal](https://shd101wyy.github.io/markdown-preview-enhanced/#/paypal), or [微信支付 Wechat Pay](https://shd101wyy.github.io/markdown-preview-enhanced/#/wechat). Thank you!
+Markdown Preview + RTL is a fork of [Markdown Preview Enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced), an open source project released under the [University of Illinois/NCSA Open Source License](LICENSE.md). If this extension is useful to you, you can support its maintenance on [Buy Me a Coffee](https://buymeacoffee.com/chalist1). Thank you!
 
-## Sponsors
-
-<a href="https://github.com/sponsors/shd101wyy">
-  <img src="https://github.blog/wp-content/uploads/2019/05/mona-heart-featured.png?" width="200"></a><br>
-
-These [GitHub Sponsors](https://github.com/sponsors/shd101wyy#sponsors) and [Backers](https://shd101wyy.github.io/markdown-preview-enhanced/#/backers) help push this project forward 🎉.
+> <div dir="rtl">اگر این افزونه برایتان مفید است، می‌توانید نگهداری آن را از طریق <a href="https://buymeacoffee.com/chalist1">Buy Me a Coffee</a>  حمایت کنید یا اسپانسر گیت‌هاب شوید.</div>
 
 ## Introduction
 
-Markdown Preview Enhanced is an extension that provides you with many useful functionalities such as automatic scroll sync, [math typesetting](https://shd101wyy.github.io/markdown-preview-enhanced/#/math), [mermaid](https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=mermaid), [PlantUML](https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=plantuml), [WebSequenceDiagrams](https://www.websequencediagrams.com), [pandoc](https://shd101wyy.github.io/markdown-preview-enhanced/#/pandoc), PDF export, [code chunk](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk), [presentation writer](https://shd101wyy.github.io/markdown-preview-enhanced/#/presentation), etc. A lot of its ideas are inspired by [Markdown Preview Plus](https://github.com/atom-community/markdown-preview-plus) and [RStudio Markdown](http://rmarkdown.rstudio.com/).
+Markdown Preview + RTL is an extension that provides you with many useful functionalities such as automatic scroll sync, [math typesetting](https://shd101wyy.github.io/markdown-preview-enhanced/#/math), [mermaid](https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=mermaid), [PlantUML](https://shd101wyy.github.io/markdown-preview-enhanced/#/diagrams?id=plantuml), [WebSequenceDiagrams](https://www.websequencediagrams.com), [pandoc](https://shd101wyy.github.io/markdown-preview-enhanced/#/pandoc), PDF export, [code chunk](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk), [presentation writer](https://shd101wyy.github.io/markdown-preview-enhanced/#/presentation), etc. A lot of its ideas are inspired by [Markdown Preview Plus](https://github.com/atom-community/markdown-preview-plus) and [RStudio Markdown](http://rmarkdown.rstudio.com/).
 
 Feel free to ask questions, post issues, submit pull request, and request new features.
 
@@ -39,9 +42,9 @@ For more information about this project and how to use this extension, please ch
 2. Open a Markdown file (`.md`).
 3. Open the preview — it does **not** start on its own. Use any of:
    - the **Open Preview to the Side** icon in the editor title bar (same place as VS Code / Cursor’s Preview control)
-   - right-click → **Markdown Preview Enhanced: Open Preview to the Side**
+   - right-click → **Markdown Preview + RTL: Open Preview to the Side**
    - <kbd>ctrl-k v</kbd> (<kbd>cmd-k v</kbd> on macOS)
-   - Command Palette → **Markdown Preview Enhanced: Open Preview**
+   - Command Palette → **Markdown Preview + RTL: Open Preview**
 
 The title-bar button and shortcuts also match by **file extension** (`.md`, `.markdown`, …), so they still appear when the editor language id is not `markdown` (for example some Cursor Markdown editor modes).
 
@@ -58,11 +61,11 @@ See the [Keybindings](#keybindings) table below for more shortcuts.
 - **Image upload (imgur, sm.ms, qiniu)** — opt-in only. Requires you to manually trigger the upload and configure API credentials.
 - **Pandoc / ebook / PDF export** — uses locally installed tools; no data is uploaded.
 
-If you have any questions about data handling, please [open an issue](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues).
+If you have any questions about data handling, please [open an issue](https://github.com/chalist/vscode-rtl-markdown-preview/issues).
 
 ## Documentation
 
-To check out the documentation, visit
+Feature documentation for Markdown Preview Enhanced, which this extension is based on:
 
 - [English](https://shd101wyy.github.io/markdown-preview-enhanced/#/)
 - [简体中文](https://shd101wyy.github.io/markdown-preview-enhanced/#/zh-cn/)
@@ -97,7 +100,7 @@ Contact me if you are willing to help translate the documentation :)
 
 ## Changelog
 
-Please check the [Releases](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/releases) page of this project.
+Please check [CHANGELOG.md](CHANGELOG.md) and the [Releases](https://github.com/chalist/vscode-rtl-markdown-preview/releases) page of this project.
 
 ## License
 

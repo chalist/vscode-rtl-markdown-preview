@@ -1,5 +1,6 @@
 const { execSync } = require('child_process');
 const { cpSync, existsSync, mkdirSync, readdirSync } = require('fs');
+const { readFile } = require('fs/promises');
 const { join } = require('path');
 const { context, build } = require('esbuild');
 const { polyfillNode } = require('esbuild-plugin-polyfill-node');
@@ -91,6 +92,35 @@ try {
 }
 
 /**
+ * `crossnote serve --vscode` reads the settings whose keys start with
+ * crossnote's hard-coded `markdown-preview-enhanced.` prefix from VS Code's
+ * settings.json; this extension's settings start with `markdownPreviewRTL.`.
+ * @type {import('esbuild').Plugin}
+ */
+const serveSettingsPrefixPlugin = {
+  name: 'serve-settings-prefix',
+  /** @param {import('esbuild').PluginBuild} build */
+  setup(build) {
+    build.onLoad(
+      { filter: /[\\/]crossnote[\\/]out[\\/].*\.[cm]?js$/ },
+      async (args) => {
+        const source = await readFile(args.path, 'utf8');
+        if (!source.includes('"markdown-preview-enhanced."')) {
+          return undefined;
+        }
+        return {
+          contents: source.replaceAll(
+            '"markdown-preview-enhanced."',
+            '"markdownPreviewRTL."',
+          ),
+          loader: 'js',
+        };
+      },
+    );
+  },
+};
+
+/**
  * @type {import('esbuild').BuildOptions}
  */
 const serveCliConfig = {
@@ -103,7 +133,7 @@ const serveCliConfig = {
   format: 'cjs',
   external: ['vscode'],
   alias: nativeAliases,
-  plugins: [xhrSyncWorkerExternalPlugin],
+  plugins: [xhrSyncWorkerExternalPlugin, serveSettingsPrefixPlugin],
 };
 
 // FIX:

@@ -49,7 +49,7 @@ const settings = Object.assign(
   ...configuration.map((entry) => entry.properties),
 );
 
-const PREFIX = 'markdown-preview-enhanced.';
+const PREFIX = 'markdownPreviewRTL.';
 
 /**
  * How the settings a repository must not set are named, by what they decide:

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Markdown Preview + RTL">
+  <rect width="128" height="128" fill="#102A33"/>
+  <rect x="16" y="10" width="96" height="82" rx="14" fill="#FFF8EE"/>
+  <path d="M16 24c0-7.732 6.268-14 14-14h10v82H30c-7.732 0-14-6.268-14-14V24z" fill="#D7EDEA"/>
+  <rect x="24" y="24" width="12" height="4" rx="2" fill="#1F7A72"/>
+  <rect x="24" y="35" width="12" height="4" rx="2" fill="#1F7A72"/>
+  <rect x="24" y="46" width="9" height="4" rx="2" fill="#7AA8A3"/>
+  <rect x="24" y="57" width="12" height="4" rx="2" fill="#7AA8A3"/>
+  <rect x="24" y="68" width="8" height="4" rx="2" fill="#7AA8A3"/>
+  <path d="M78 22h22v7H78z" fill="#C45C26"/>
+  <path d="M78 25.5L68 18v15z" fill="#C45C26"/>
+  <rect x="50" y="42" width="50" height="6" rx="3" fill="#C45C26"/>
+  <rect x="58" y="55" width="42" height="4.5" rx="2.25" fill="#2C4A52"/>
+  <rect x="66" y="66" width="34" height="4.5" rx="2.25" fill="#2C4A52"/>
+  <rect x="54" y="77" width="46" height="4.5" rx="2.25" fill="#2C4A52"/>
+  <rect x="14" y="98" width="100" height="22" rx="11" fill="#C45C26"/>
+  <text x="64" y="114" text-anchor="middle" font-family="Vazirmatn, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#FFF8EE">MD+RTL</text>
+</svg>

@@ -477,7 +477,7 @@ function makeEngine(jsAndCssFiles = []) {
 
 /** Open the preview of the active editor to its side, as Ctrl+K V does. */
 async function openPreviewToTheSide() {
-  await runCommand('markdown-preview-enhanced.openPreviewToTheSide');
+  await runCommand('markdownPreviewRTL.openPreviewToTheSide');
   return trackLastCreatedPanel();
 }
 

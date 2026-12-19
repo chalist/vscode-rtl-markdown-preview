@@ -269,7 +269,7 @@ export function isMarkdownFile(document: vscode.TextDocument) {
       document.languageId === 'instructions' ||
       document.languageId === 'chatagent' ||
       document.languageId === 'skill') &&
-    document.uri.scheme !== 'markdown-preview-enhanced'; // prevent processing of own documents
+    document.uri.scheme !== 'markdown-preview-rtl'; // prevent processing of own documents
 
   if (!flag) {
     // Check file extension

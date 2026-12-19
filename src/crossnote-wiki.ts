@@ -2,6 +2,12 @@ import * as crossnote from 'crossnote';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { getMPEConfig } from './config';
+import { buildEmbeddedFontFacesCss } from './export-font-embedder';
+import {
+  applyExportAppearanceHtml,
+  PreviewDirection,
+} from './preview-appearance';
 import { globalConfigPath } from './utils';
 
 /**
@@ -63,6 +69,7 @@ function wikiDirectories(sourceUri?: vscode.Uri): string[] {
 export async function buildWikiHTML(
   context: vscode.ExtensionContext,
   sourceUri?: vscode.Uri,
+  direction?: PreviewDirection,
 ): Promise<{ html: string; noteCount: number }> {
   if (!isBuildWikiSupported() || !buildWiki) {
     throw new Error(
@@ -91,7 +98,14 @@ export async function buildWikiHTML(
     );
   }
 
-  return { html: result.html, noteCount: result.files.length };
+  const fontFamily = getMPEConfig<string>('previewFontFamily') ?? '';
+  const embeddedFontFacesCss = await buildEmbeddedFontFacesCss(fontFamily);
+  const html = applyExportAppearanceHtml(result.html, {
+    direction,
+    fontFamily,
+    embeddedFontFacesCss,
+  });
+  return { html, noteCount: result.files.length };
 }
 
 /**
@@ -101,6 +115,7 @@ export async function buildWikiHTML(
 export async function buildAndSaveWiki(
   context: vscode.ExtensionContext,
   sourceUri?: vscode.Uri,
+  direction?: PreviewDirection,
 ): Promise<void> {
   if (!isBuildWikiSupported()) {
     vscode.window.showErrorMessage(
@@ -141,7 +156,11 @@ export async function buildAndSaveWiki(
         cancellable: false,
       },
       async () => {
-        const { html, noteCount } = await buildWikiHTML(context, sourceUri);
+        const { html, noteCount } = await buildWikiHTML(
+          context,
+          sourceUri,
+          direction,
+        );
         await fs.promises.writeFile(target.fsPath, html, 'utf-8');
         return noteCount;
       },

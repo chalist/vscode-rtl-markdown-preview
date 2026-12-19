@@ -1,11 +1,11 @@
-export const MPE_CUSTOM_EDITOR_VIEW_TYPE = 'markdown-preview-enhanced';
+export const MPE_CUSTOM_EDITOR_VIEW_TYPE = 'markdownPreviewRTL';
 
 /**
  * `globalState` key listing the `workbench.editorAssociations` patterns this
  * extension wrote itself (for `previewMode: "Previews Only"`).
  */
 export const OWNED_EDITOR_ASSOCIATIONS_KEY =
-  'markdown-preview-enhanced.ownedEditorAssociations';
+  'markdownPreviewRTL.ownedEditorAssociations';
 
 export interface EditorAssociationsInput {
   current: { [pattern: string]: string };
@@ -26,7 +26,7 @@ export interface EditorAssociationsResult {
  *
  * In "Previews Only" mode every markdown extension is mapped to the custom
  * editor, and those patterns are remembered as owned. Outside that mode only
- * owned patterns are removed: a `"*.md": "markdown-preview-enhanced"` entry
+ * owned patterns are removed: a `"*.md": "markdownPreviewRTL"` entry
  * the user added by hand is left alone, instead of being wiped on every
  * activation (vscode-mpe#2429).
  */

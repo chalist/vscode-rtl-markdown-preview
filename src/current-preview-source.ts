@@ -54,7 +54,7 @@ export function formatPreviewSourcePath(sourceUri: SourceUriLike): string {
   return sourceUri.with({ query: '', fragment: '' }).toString();
 }
 
-const MPE_VIEW_TYPE = 'markdown-preview-enhanced';
+const MPE_VIEW_TYPE = 'markdownPreviewRTL';
 
 /**
  * VS Code prefixes the view type of extension-created webview panels when it

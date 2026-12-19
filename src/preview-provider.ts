@@ -11,6 +11,16 @@ import {
 } from './ai-translation-cache';
 import { getMPEConfig } from './config';
 import {
+  applyDirectionAttributesToHtmlFile,
+  buildEmbeddedFontFacesCss,
+} from './export-font-embedder';
+import {
+  applyExportAppearanceHtml,
+  buildExportAppearanceStyles,
+  PreviewDirection,
+  previewFontFamilyCss,
+} from './preview-appearance';
+import {
   PreviewSourceState,
   resolveActivePreviewSource,
 } from './current-preview-source';
@@ -119,6 +129,7 @@ const WEBVIEW_MESSAGE_COMMANDS: Set<string> = new Set([
   'selectSourceRange',
   'setCodeBlockTheme',
   'setImageUploader',
+  'setPreviewDirection',
   'setPreviewTheme',
   'setRevealjsTheme',
   'setZoomLevel',
@@ -317,6 +328,18 @@ export class PreviewProvider {
    * cancel a translation when the source changes or the user requests a new one.
    */
   private readonly abortControllers: Map<string, AbortController> = new Map();
+
+  /**
+   * RTL / LTR chosen from the preview toolbar, per note, for this session.
+   * A refresh rebuilds the webview HTML; the choice is written back into it.
+   */
+  private readonly previewDirections = new Map<string, PreviewDirection>();
+
+  /**
+   * Engines already wrapped so their export paths receive RTL and embedded
+   * custom fonts. Keyed by engine instance so wrapping is idempotent.
+   */
+  private readonly patchedExportEngines = new WeakSet<object>();
 
   /**
    * Per-sourceUri promise chain that serializes streaming preview refreshes
@@ -808,7 +831,84 @@ export class PreviewProvider {
     sourceUri: Uri,
   ): ReturnType<Notebook['getNoteMarkdownEngine']> | null {
     this.getNotebooksManager().syncTrust();
-    return this.notebook?.getNoteMarkdownEngine(sourceUri.fsPath) ?? null;
+    const engine =
+      this.notebook?.getNoteMarkdownEngine(sourceUri.fsPath) ?? null;
+    if (engine) {
+      this.ensureExportAppearanceHook(engine, sourceUri);
+    }
+    return engine;
+  }
+
+  /**
+   * Wrap a note engine's export hooks once so HTML, Chrome PDF/image, Prince
+   * PDF, Open in Browser, export-on-save, and eBook exports all reflect the
+   * note's active RTL mode and embed the configured `previewFontFamily`.
+   */
+  private ensureExportAppearanceHook(
+    engine: ReturnType<Notebook['getNoteMarkdownEngine']>,
+    sourceUri: Uri,
+  ): void {
+    if (this.patchedExportEngines.has(engine)) {
+      return;
+    }
+    this.patchedExportEngines.add(engine);
+
+    if (typeof engine.generateHTMLTemplateForExport === 'function') {
+      const originalGenerate =
+        engine.generateHTMLTemplateForExport.bind(engine);
+      engine.generateHTMLTemplateForExport = async (
+        html,
+        yamlConfig,
+        options,
+      ) => {
+        const rendered = await originalGenerate(html, yamlConfig, options);
+        const direction = this.previewDirections.get(sourceUri.toString());
+        const fontFamily = getMPEConfig<string>('previewFontFamily') ?? '';
+        const embeddedFontFacesCss =
+          await buildEmbeddedFontFacesCss(fontFamily);
+        return applyExportAppearanceHtml(rendered, {
+          direction,
+          fontFamily,
+          embeddedFontFacesCss,
+        });
+      };
+    }
+
+    if (typeof engine.eBookExport === 'function') {
+      const originalEBookExport = engine.eBookExport.bind(engine);
+      engine.eBookExport = async (options) => {
+        const direction = this.previewDirections.get(sourceUri.toString());
+        const fontFamily = getMPEConfig<string>('previewFontFamily') ?? '';
+        const embeddedFontFacesCss =
+          await buildEmbeddedFontFacesCss(fontFamily);
+        const extraStyles = buildExportAppearanceStyles({
+          direction,
+          fontFamily,
+          embeddedFontFacesCss,
+          forceRootRtl: true,
+        });
+        const notebookConfig = this.notebook?.config;
+        if (!extraStyles || !notebookConfig) {
+          return originalEBookExport(options);
+        }
+        const previousHeader = notebookConfig.includeInHeader ?? '';
+        notebookConfig.includeInHeader = previousHeader
+          ? `${previousHeader}\n${extraStyles}`
+          : extraStyles;
+        try {
+          const dest = await originalEBookExport(options);
+          if (
+            typeof dest === 'string' &&
+            dest.toLowerCase().endsWith('.html')
+          ) {
+            await applyDirectionAttributesToHtmlFile(dest, direction);
+          }
+          return dest;
+        } finally {
+          notebookConfig.includeInHeader = previousHeader;
+        }
+      };
+    }
   }
 
   private buildLocalResourceRoots(sourceUri: vscode.Uri): vscode.Uri[] {
@@ -833,6 +933,47 @@ export class PreviewProvider {
       localResourceRoots.push(vscode.Uri.file(path.dirname(sourceUri.fsPath)));
     }
     return localResourceRoots;
+  }
+
+  public setPreviewDirection(
+    sourceUri: vscode.Uri,
+    direction: PreviewDirection,
+  ): void {
+    this.previewDirections.set(sourceUri.toString(), direction);
+  }
+
+  public getPreviewDirection(
+    sourceUri: vscode.Uri,
+  ): PreviewDirection | undefined {
+    return this.previewDirections.get(sourceUri.toString());
+  }
+
+  /**
+   * Font-family from the setting, and the RTL toggle (stylesheet, script,
+   * and the direction remembered for this note).
+   */
+  private previewAppearanceHead(
+    surface: PreviewSurface,
+    sourceUri: vscode.Uri,
+  ): string {
+    const rtlCssUri = surface.webview.asWebviewUri(
+      vscode.Uri.joinPath(
+        this.context.extensionUri,
+        'media',
+        'preview-rtl.css',
+      ),
+    );
+    const rtlJsUri = surface.webview.asWebviewUri(
+      vscode.Uri.joinPath(this.context.extensionUri, 'media', 'preview-rtl.js'),
+    );
+    const direction = this.previewDirections.get(sourceUri.toString()) ?? '';
+    const fontCss = previewFontFamilyCss(
+      getMPEConfig<string>('previewFontFamily') ?? '',
+    );
+    const fontStyle = fontCss
+      ? `<style id="mpe-preview-font">${fontCss}</style>`
+      : '';
+    return `${fontStyle}<link rel="stylesheet" href="${rtlCssUri}"><meta id="mpe-preview-direction" data-dir="${direction}"><script src="${rtlJsUri}"></script>`;
   }
 
   private async renderSurfaceHtml({
@@ -903,6 +1044,7 @@ export class PreviewProvider {
         );
         head += `<link rel="stylesheet" href="${lightboxCssUri}"><script defer src="${lightboxJsUri}"></script>`;
       }
+      head += this.previewAppearanceHead(surface, sourceUri);
 
       const html = await engine.generateHTMLTemplateForPreview({
         inputString,
@@ -1072,7 +1214,7 @@ export class PreviewProvider {
         }
       } else {
         previewPanel = vscode.window.createWebviewPanel(
-          'markdown-preview-enhanced',
+          'markdownPreviewRTL',
           this.getPreviewTabTitle(sourceUri),
           viewOptions,
           {
@@ -1597,7 +1739,7 @@ export class PreviewProvider {
       // (review on #2353).
       void vscode.window.showErrorMessage(
         vscode.l10n.t(
-          'AI translation is not configured: set markdown-preview-enhanced.aiTranslationProvider and aiTranslationModel, and store an API key with the "MPE: Set AI Translation API Key" command.',
+          'AI translation is not configured: set markdownPreviewRTL.aiTranslationProvider and aiTranslationModel, and store an API key with the "MPE: Set AI Translation API Key" command.',
         ),
       );
       return;
@@ -2371,7 +2513,7 @@ export class PreviewProvider {
   }
 
   public async openImageHelper(sourceUri: Uri) {
-    if (sourceUri.scheme === 'markdown-preview-enhanced') {
+    if (sourceUri.scheme === 'markdown-preview-rtl') {
       return vscode.window.showWarningMessage(
         vscode.l10n.t('Please focus a markdown file.'),
       );
@@ -2388,19 +2530,19 @@ export class PreviewProvider {
 }
 
 export function getPreviewUri(uri: vscode.Uri) {
-  if (uri.scheme === 'markdown-preview-enhanced') {
+  if (uri.scheme === 'markdown-preview-rtl') {
     return uri;
   }
 
   let previewUri: Uri;
   if (getPreviewMode() === PreviewMode.SinglePreview) {
     previewUri = uri.with({
-      scheme: 'markdown-preview-enhanced',
+      scheme: 'markdown-preview-rtl',
       path: 'single-preview.rendered',
     });
   } else {
     previewUri = uri.with({
-      scheme: 'markdown-preview-enhanced',
+      scheme: 'markdown-preview-rtl',
       path: uri.path + '.rendered',
       query: uri.toString(),
     });

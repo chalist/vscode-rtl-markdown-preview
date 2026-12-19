@@ -106,7 +106,7 @@ jobs:
         env:
           NEW_VERSION: ${{ steps.bump.outputs.new-version }}
         run: |
-          VSIX="markdown-preview-enhanced-${NEW_VERSION}.vsix"
+          VSIX="markdown-preview-rtl-${NEW_VERSION}.vsix"
           # --no-dependencies: vsce's built-in dependency check runs
           # `npm list`, which fails on pnpm's symlinked node_modules layout
           # (same reason test.yml passes it). The extension is fully
@@ -137,7 +137,7 @@ jobs:
             if curl -sf -X POST 'https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery' \
                  -H 'Content-Type: application/json' \
                  -H 'Accept: application/json;api-version=7.2-preview.1' \
-                 -d '{"filters":[{"criteria":[{"filterType":7,"value":"shd101wyy.markdown-preview-enhanced"}]}],"flags":215}' \
+                 -d '{"filters":[{"criteria":[{"filterType":7,"value":"Chalist.markdown-preview-rtl"}]}],"flags":215}' \
                  | grep -q "\"version\":\"$NEW_VERSION\""; then
               echo "$NEW_VERSION is already published to the Marketplace — skipping."
               exit 0

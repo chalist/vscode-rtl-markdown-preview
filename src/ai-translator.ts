@@ -160,7 +160,7 @@ async function resolveTranslationRequest(): Promise<
   if (!providerId || !modelId) {
     return {
       error:
-        'AI translation is not configured. Set "markdown-preview-enhanced.aiTranslationProvider" and ".aiTranslationModel", then run "MPE: Set AI Translation API Key".',
+        'AI translation is not configured. Set "markdownPreviewRTL.aiTranslationProvider" and ".aiTranslationModel", then run "MPE: Set AI Translation API Key".',
     };
   }
   const apiKey = await getAiApiKey();

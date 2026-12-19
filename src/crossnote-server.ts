@@ -9,7 +9,7 @@ import {
 
 /** Context key driving the Start/Stop commands' enablement. */
 export const CROSSNOTE_SERVER_RUNNING_KEY =
-  'markdown-preview-enhanced.crossnoteServerRunning';
+  'markdownPreviewRTL.crossnoteServerRunning';
 
 const STARTUP_TIMEOUT_MS = 30000;
 
@@ -82,14 +82,14 @@ export async function startCrossnoteServer(
   if (!fs.existsSync(cliBundlePath)) {
     vscode.window.showErrorMessage(
       vscode.l10n.t(
-        'This version of Markdown Preview Enhanced was built without the crossnote serve CLI; please update the extension.',
+        'This version of Markdown Preview + RTL was built without the crossnote serve CLI; please update the extension.',
       ),
     );
     return;
   }
 
   const port = vscode.workspace
-    .getConfiguration('markdown-preview-enhanced')
+    .getConfiguration('markdownPreviewRTL')
     .get<number>('crossnoteServePort', 3000);
   const buildDirectory = path.join(context.extensionPath, 'crossnote');
 

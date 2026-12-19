@@ -302,7 +302,7 @@ suite('side panel markdown preview', function () {
       await resolveAndOpen('/ws/a.md', '# Doc A');
 
       const toggleCmd = recorder.commands.get(
-        'markdown-preview-enhanced.toggleSidePanelPreviewLock',
+        'markdownPreviewRTL.toggleSidePanelPreviewLock',
       );
       assert.ok(toggleCmd);
       await toggleCmd();
@@ -504,7 +504,7 @@ suite('side panel markdown preview', function () {
         };
       });
       const openCmd = recorder.commands.get(
-        'markdown-preview-enhanced.openPreviewInSidePanel',
+        'markdownPreviewRTL.openPreviewInSidePanel',
       );
       assert.ok(openCmd);
       await openCmd(revision);
@@ -532,7 +532,7 @@ suite('side panel markdown preview', function () {
       const editor = makeMarkdownEditor('/ws/legacy.md', '# Legacy Host');
       setActiveTextEditor(editor);
       const openCmd = recorder.commands.get(
-        'markdown-preview-enhanced.openPreviewInSidePanel',
+        'markdownPreviewRTL.openPreviewInSidePanel',
       );
       assert.ok(openCmd);
       await openCmd();

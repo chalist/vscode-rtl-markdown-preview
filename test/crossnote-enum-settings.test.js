@@ -13,7 +13,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-const prefix = 'markdown-preview-enhanced.';
+const prefix = 'markdownPreviewRTL.';
 
 const properties = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'),

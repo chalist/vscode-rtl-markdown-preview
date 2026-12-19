@@ -5,9 +5,9 @@ export async function activate(context: vscode.ExtensionContext) {
   try {
     await initExtensionCommon(context);
   } catch (error) {
-    console.error('[Markdown Preview Enhanced] Failed to activate:', error);
+    console.error('[Markdown Preview + RTL] Failed to activate:', error);
     vscode.window.showErrorMessage(
-      vscode.l10n.t('Markdown Preview Enhanced failed to activate: {message}', {
+      vscode.l10n.t('Markdown Preview + RTL failed to activate: {message}', {
         message: error instanceof Error ? error.message : String(error),
       }),
     );

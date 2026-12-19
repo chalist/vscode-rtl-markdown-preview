@@ -1,0 +1,188 @@
+/* Sits with the preview top bar (back to top, refresh, outline). The top
+   bar's children are owned by crossnote's React tree, which drops nodes it
+   did not render, so this button is a sibling positioned against that bar. */
+.mpe-rtl-toggle {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--vscode-font-family, 'Segoe UI', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  direction: ltr;
+}
+
+.mpe-rtl-toggle:hover {
+  color: var(--vscode-textLink-foreground, #3794ff);
+}
+
+.mpe-rtl-toggle[aria-pressed='true'] {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  font-weight: 700;
+  background: var(
+    --vscode-toolbar-activeBackground,
+    rgba(127, 127, 127, 0.28)
+  );
+}
+
+/* Sidebar table of contents: crossnote pins it to the right and narrows the
+   preview to the rest of the width. In RTL it moves to the left and the
+   preview keeps the remaining width on the right. */
+html[dir='rtl'] .preview-container.show-sidebar-toc .md-sidebar-toc {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid rgba(150, 150, 150, 0.2);
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .crossnote.markdown-preview:not(.fixed) {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .crossnote.markdown-preview.fixed.left-0 {
+  left: auto;
+  right: 0;
+}
+
+html[dir='rtl'] .preview-container.show-sidebar-toc .md-sidebar-toc a {
+  padding: 3px 12px 3px 16px;
+  border-left: 0;
+  border-right: 2px solid transparent;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper.highlighted
+  > :is(a, .md-toc-link) {
+  border-right-color: currentColor;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  ol.md-toc-ol {
+  padding-left: 0;
+  padding-right: 1.6em;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level] {
+  margin-left: 0;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='0'] {
+  margin-right: 12px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='1'] {
+  margin-right: 28px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='2'] {
+  margin-right: 44px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='3'] {
+  margin-right: 60px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='4'] {
+  margin-right: 76px;
+}
+
+html[dir='rtl']
+  .preview-container.show-sidebar-toc
+  .md-sidebar-toc
+  .md-toc
+  .md-toc-link-wrapper[data-level='5'] {
+  margin-right: 92px;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview :is(ul, ol) {
+  padding-left: 0;
+  padding-right: 2em;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview blockquote {
+  border-left-width: 0;
+  border-right: 0.25em solid rgba(127, 127, 127, 0.45);
+  padding-left: 0;
+  padding-right: 1em;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview table {
+  direction: rtl;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview :is(th, td) {
+  text-align: start;
+}
+
+html[dir='rtl']
+  .crossnote.markdown-preview
+  :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption) {
+  text-align: start;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview li.task-list-item {
+  padding-left: 0;
+  padding-right: 1.5em;
+}
+
+html[dir='rtl']
+  .crossnote.markdown-preview
+  li.task-list-item
+  > input[type='checkbox'] {
+  margin-left: 0.35em;
+  margin-right: -1.4em;
+}
+
+html[dir='rtl'] .crossnote.markdown-preview :is(pre, code, kbd, samp),
+html[dir='rtl'] .crossnote.markdown-preview pre * {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
